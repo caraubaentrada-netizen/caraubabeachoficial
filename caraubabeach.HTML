@@ -1,0 +1,2909 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CARAÚBA - Reserve seu Evento</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800;900&family=Montserrat:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap');
+        
+        .font-poppins { font-family: 'Poppins', sans-serif; }
+        .font-playfair { font-family: 'Playfair Display', serif; }
+        .font-montserrat { font-family: 'Montserrat', sans-serif; }
+        .font-dancing { font-family: 'Dancing Script', cursive; }
+        
+        * {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            overflow-x: hidden;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #22d3ee 0%, #06b6d4 25%, #0891b2 50%, #f59e0b 75%, #d97706 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gradient-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, 
+                rgba(34, 211, 238, 0.8) 0%, 
+                rgba(6, 182, 212, 0.9) 20%, 
+                rgba(8, 145, 178, 0.7) 40%, 
+                rgba(245, 158, 11, 0.6) 60%, 
+                rgba(217, 119, 6, 0.8) 80%, 
+                rgba(180, 83, 9, 0.9) 100%);
+            animation: waveFlow 8s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        .gradient-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.15"/><circle cx="20" cy="80" r="0.5" fill="white" opacity="0.15"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            pointer-events: none;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        .fade-in-delay-1 { animation-delay: 0.2s; }
+        .fade-in-delay-2 { animation-delay: 0.4s; }
+        .fade-in-delay-3 { animation-delay: 0.6s; }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-hover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .card-hover:hover::before {
+            left: 100%;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes waveFlow {
+            0% { 
+                background: linear-gradient(45deg, 
+                    rgba(34, 211, 238, 0.8) 0%, 
+                    rgba(6, 182, 212, 0.9) 20%, 
+                    rgba(8, 145, 178, 0.7) 40%, 
+                    rgba(245, 158, 11, 0.6) 60%, 
+                    rgba(217, 119, 6, 0.8) 80%, 
+                    rgba(180, 83, 9, 0.9) 100%);
+                transform: translateX(0%) scale(1);
+            }
+            25% { 
+                background: linear-gradient(45deg, 
+                    rgba(6, 182, 212, 0.9) 0%, 
+                    rgba(8, 145, 178, 0.8) 20%, 
+                    rgba(245, 158, 11, 0.7) 40%, 
+                    rgba(217, 119, 6, 0.8) 60%, 
+                    rgba(180, 83, 9, 0.9) 80%, 
+                    rgba(34, 211, 238, 0.7) 100%);
+                transform: translateX(-5%) scale(1.02);
+            }
+            50% { 
+                background: linear-gradient(45deg, 
+                    rgba(8, 145, 178, 0.7) 0%, 
+                    rgba(245, 158, 11, 0.8) 20%, 
+                    rgba(217, 119, 6, 0.9) 40%, 
+                    rgba(180, 83, 9, 0.8) 60%, 
+                    rgba(34, 211, 238, 0.8) 80%, 
+                    rgba(6, 182, 212, 0.9) 100%);
+                transform: translateX(5%) scale(1);
+            }
+            75% { 
+                background: linear-gradient(45deg, 
+                    rgba(245, 158, 11, 0.8) 0%, 
+                    rgba(217, 119, 6, 0.9) 20%, 
+                    rgba(180, 83, 9, 0.8) 40%, 
+                    rgba(34, 211, 238, 0.7) 60%, 
+                    rgba(6, 182, 212, 0.8) 80%, 
+                    rgba(8, 145, 178, 0.9) 100%);
+                transform: translateX(-3%) scale(1.01);
+            }
+            100% { 
+                background: linear-gradient(45deg, 
+                    rgba(34, 211, 238, 0.8) 0%, 
+                    rgba(6, 182, 212, 0.9) 20%, 
+                    rgba(8, 145, 178, 0.7) 40%, 
+                    rgba(245, 158, 11, 0.6) 60%, 
+                    rgba(217, 119, 6, 0.8) 80%, 
+                    rgba(180, 83, 9, 0.9) 100%);
+                transform: translateX(0%) scale(1);
+            }
+        }
+        
+        .text-gradient {
+            background: linear-gradient(45deg, #0ea5e9, #06b6d4, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .icon-bounce {
+            animation: iconBounce 2s ease-in-out infinite;
+        }
+        
+        @keyframes iconBounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .modal-enter {
+            animation: modalEnter 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        @keyframes modalEnter {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .social-btn {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .social-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+        }
+
+        .whatsapp-btn {
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .whatsapp-btn:hover {
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        }
+
+        .website-btn {
+            background: linear-gradient(45deg, #0ea5e9, #06b6d4);
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
+        }
+
+        .website-btn:hover {
+            box-shadow: 0 8px 25px rgba(14, 165, 233, 0.4);
+        }
+
+        .tripadvisor-btn {
+            background: linear-gradient(45deg, #00AA6C, #34E0A1);
+            box-shadow: 0 4px 15px rgba(0, 170, 108, 0.3);
+        }
+
+        .tripadvisor-btn:hover {
+            box-shadow: 0 8px 25px rgba(0, 170, 108, 0.4);
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, #0ea5e9, #06b6d4);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(45deg, #06b6d4, #0ea5e9);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(14, 165, 233, 0.4);
+        }
+
+        /* Lightbox Styles */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90vw;
+            max-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-image {
+            max-width: 100%;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -50px;
+            right: -10px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 30px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .lightbox-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 24px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .lightbox-nav:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .lightbox-prev {
+            left: -70px;
+        }
+
+        .lightbox-next {
+            right: -70px;
+        }
+
+        .lightbox-caption {
+            position: absolute;
+            bottom: -60px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: white;
+            font-size: 16px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .gallery-image {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-image:hover {
+            transform: scale(1.02);
+            filter: brightness(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .lightbox-nav {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+            
+            .lightbox-prev {
+                left: -50px;
+            }
+            
+            .lightbox-next {
+                right: -50px;
+            }
+            
+            .lightbox-close {
+                top: -40px;
+                right: 0;
+                font-size: 24px;
+                width: 35px;
+                height: 35px;
+            }
+            
+            .lightbox-caption {
+                bottom: -50px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body class="font-poppins bg-gray-50">
+    <!-- Header -->
+    <header class="text-white py-16 relative z-10 overflow-hidden">
+        <!-- Real Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://img1.wsimg.com/isteam/ip/7230c118-dc99-4d40-b413-9fceacc8f6be/QJO09866.jpg" 
+                 alt="Vista panorâmica do Caraúba Beach na Lagoa do Paraíso" 
+                 class="w-full h-full object-cover"
+                 onerror="this.style.display='none';">
+            <!-- Overlay for better text readability -->
+            <div class="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 to-black/60"></div>
+        </div>
+        
+
+
+        <div class="container mx-auto px-4 relative z-20">
+            <div class="text-center fade-in">
+                <!-- Logo Section -->
+                <div class="mb-12 fade-in">
+                    <div class="relative inline-block">
+                        <img src="https://img1.wsimg.com/isteam/ip/7230c118-dc99-4d40-b413-9fceacc8f6be/0e16213b-9dfa-4679-84a3-6e839a265472.jpg" 
+                             alt="Logo Caraúba Beach - Experiência gastronômica única" 
+                             class="w-36 h-36 md:w-48 md:h-48 object-cover rounded-full mx-auto shadow-2xl border-4 border-white/40 floating"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        
+                        <!-- Fallback logo if image fails to load -->
+                        <div class="w-36 h-36 md:w-48 md:h-48 bg-gradient-to-br from-orange-400 to-red-500 rounded-full mx-auto shadow-2xl border-4 border-white/40 flex items-center justify-center floating" style="display: none;">
+                            <div class="text-center text-white">
+                                <div class="text-4xl md:text-5xl mb-2">🍽️</div>
+                                <div class="text-sm md:text-base font-bold">CARAÚBA</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Decorative rings around logo -->
+                        <div class="absolute inset-0 rounded-full border-2 border-white/30 animate-pulse"></div>
+                        <div class="absolute -inset-3 rounded-full border border-white/20"></div>
+                        <div class="absolute -inset-6 rounded-full border border-white/10"></div>
+                    </div>
+                </div>
+                
+                <h1 class="font-dancing text-5xl md:text-7xl font-bold mb-4 text-white floating drop-shadow-2xl">Caraúba Beach</h1>
+                <p class="text-xl md:text-2xl opacity-95 font-light fade-in-delay-1 drop-shadow-lg">O Caraúba Beach proporciona uma experiência gastronômica!</p>
+                <div class="mt-6 fade-in-delay-2">
+                    <p class="text-lg opacity-90 font-light drop-shadow-lg">Venha saborear uma experiência gastronômica única combinada à beleza natural da Lagoa do paraíso!</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Welcome Section -->
+    <section class="py-16 bg-gradient-to-br from-white to-gray-50 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute top-10 left-20 w-24 h-24 bg-cyan-400 rounded-full blur-2xl"></div>
+            <div class="absolute bottom-10 right-20 w-32 h-32 bg-teal-400 rounded-full blur-2xl"></div>
+        </div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="fade-in">
+                    <h2 class="font-dancing text-4xl md:text-5xl font-bold text-gray-800 mb-6">
+                        Olá
+                    </h2>
+                    <h3 class="font-montserrat text-2xl md:text-3xl font-bold text-cyan-600 mb-8">
+                        Bem-vindo(a)
+                    </h3>
+                </div>
+                
+                <div class="fade-in-delay-1 mb-12">
+                    <p class="text-lg md:text-xl text-gray-700 leading-relaxed mb-8">
+                        Desfrute de uma vista deslumbrante, culinária excepcional e momentos inesquecíveis. 
+                        <span class="font-semibold text-teal-600">Mergulhe em uma jornada de sabores à beira d'água como nunca antes!</span>
+                    </p>
+                </div>
+
+                <div class="fade-in-delay-2">
+                    <!-- Conteúdo removido conforme solicitado -->
+                </div>
+
+                <!-- Destaques Rápidos -->
+                <div class="grid md:grid-cols-3 gap-6 mt-12 fade-in-delay-3">
+                    <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 card-hover">
+                        <div class="w-16 h-16 bg-gradient-to-br from-cyan-100 to-cyan-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-cyan-600" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                                <path d="M3 18c0-1.1.9-2 2-2h14c1.1 0 2 .9 2 2v2H3v-2z" fill="#4FC3F7"/>
+                                <ellipse cx="12" cy="19" rx="8" ry="2" fill="#29B6F6"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-montserrat text-lg font-bold text-gray-800 mb-2">Vista Deslumbrante</h4>
+                        <p class="text-gray-600 text-sm">Cenário único da Lagoa do Paraíso</p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 card-hover">
+                        <div class="w-16 h-16 bg-gradient-to-br from-orange-100 to-orange-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-orange-600" fill="currentColor" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1"/>
+                                <circle cx="12" cy="12" r="8" fill="#FFF3E0"/>
+                                <ellipse cx="9" cy="10" rx="2.5" ry="1.8" fill="#FF8A65"/>
+                                <ellipse cx="15" cy="14" rx="2.5" ry="1.8" fill="#FF8A65"/>
+                                <circle cx="7" cy="14" r="1.2" fill="#4CAF50"/>
+                                <circle cx="17" cy="10" r="1.2" fill="#4CAF50"/>
+                                <circle cx="12" cy="8" r="0.8" fill="#FFC107"/>
+                                <circle cx="12" cy="16" r="0.8" fill="#FFC107"/>
+                                <path d="M8 6 L16 6 M8 18 L16 18" stroke="currentColor" stroke-width="0.5" opacity="0.3"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-montserrat text-lg font-bold text-gray-800 mb-2">Culinária Excepcional</h4>
+                        <p class="text-gray-600 text-sm">Sabores únicos e ingredientes frescos</p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 card-hover">
+                        <div class="w-16 h-16 bg-gradient-to-br from-pink-100 to-pink-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-pink-600" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2l2.4 7.2h7.6l-6 4.8 2.4 7.2L12 17.6 5.6 21.2 8 14l-6-4.8h7.6L12 2z"/>
+                                <circle cx="12" cy="12" r="1.5" fill="#FFF" opacity="0.9"/>
+                                <circle cx="8" cy="8" r="0.8" fill="#FFF" opacity="0.7"/>
+                                <circle cx="16" cy="8" r="0.8" fill="#FFF" opacity="0.7"/>
+                                <circle cx="8" cy="16" r="0.8" fill="#FFF" opacity="0.7"/>
+                                <circle cx="16" cy="16" r="0.8" fill="#FFF" opacity="0.7"/>
+                                <circle cx="6" cy="12" r="0.5" fill="#FFF" opacity="0.5"/>
+                                <circle cx="18" cy="12" r="0.5" fill="#FFF" opacity="0.5"/>
+                                <circle cx="12" cy="6" r="0.5" fill="#FFF" opacity="0.5"/>
+                                <circle cx="12" cy="18" r="0.5" fill="#FFF" opacity="0.5"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-montserrat text-lg font-bold text-gray-800 mb-2">Momentos Inesquecíveis</h4>
+                        <p class="text-gray-600 text-sm">Experiências que ficam na memória</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Links Section -->
+    <section class="py-8 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center max-w-4xl mx-auto">
+                <!-- WhatsApp Button -->
+                <a href="https://wa.link/6l6hb4" target="_blank" class="social-btn whatsapp-btn text-white font-bold py-4 px-8 rounded-2xl text-lg font-montserrat flex items-center gap-3 w-full sm:w-auto justify-center">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+                    </svg>
+                    WhatsApp
+                </a>
+
+                <!-- Website Button -->
+                <a href="https://caraubabeach.com.br/" target="_blank" class="social-btn website-btn text-white font-bold py-4 px-8 rounded-2xl text-lg font-montserrat flex items-center gap-3 w-full sm:w-auto justify-center">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                    </svg>
+                    Site Oficial
+                </a>
+
+                <!-- TripAdvisor Button -->
+                <a href="https://www.tripadvisor.com.br/Restaurant_Review-g2572097-d26718018-Reviews-Carauba_Beach_Restaurante-Jijoca_de_Jericoacoara_State_of_Ceara.html" target="_blank" class="social-btn tripadvisor-btn text-white font-bold py-4 px-8 rounded-2xl text-lg font-montserrat flex items-center gap-3 w-full sm:w-auto justify-center">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12.006 4.295c-2.67 0-5.338.784-7.645 2.353-.348.236-.457.702-.25 1.075.207.373.66.53 1.047.36 1.976-1.098 4.132-1.633 6.294-1.633 2.251 0 4.502.535 6.478 1.633.387.17.84.013 1.047-.36.207-.373.098-.839-.25-1.075-2.307-1.569-4.975-2.353-7.721-2.353zm0 15.41c2.746 0 5.414-.784 7.721-2.353.348-.236.457-.702.25-1.075-.207-.373-.66-.53-1.047-.36-1.976 1.098-4.227 1.633-6.478 1.633-2.162 0-4.318-.535-6.294-1.633-.387-.17-.84-.013-1.047.36-.207.373-.098.839.25 1.075 2.307 1.569 4.975 2.353 7.645 2.353zm-6.5-7.705c0-1.933 1.567-3.5 3.5-3.5s3.5 1.567 3.5 3.5-1.567 3.5-3.5 3.5-3.5-1.567-3.5-3.5zm13 0c0-1.933 1.567-3.5 3.5-3.5s3.5 1.567 3.5 3.5-1.567 3.5-3.5 3.5-3.5-1.567-3.5-3.5z"/>
+                    </svg>
+                    TripAdvisor
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beach Gallery Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="font-montserrat text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+                    Nosso <span class="text-gradient">Paraíso</span> à beira da Lagoa
+                </h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Conheça o ambiente único do Caraúba Beach na Lagoa do Paraíso
+                </p>
+            </div>
+
+            <!-- Photo Gallery -->
+            <div class="mb-16 max-w-6xl mx-auto">
+                <!-- Main Featured Image -->
+                <div class="relative rounded-3xl overflow-hidden shadow-2xl card-hover mb-8">
+                    <img src="https://img1.wsimg.com/isteam/ip/7230c118-dc99-4d40-b413-9fceacc8f6be/QJO09866.jpg" 
+                         alt="Vista panorâmica do Caraúba Beach na Lagoa do Paraíso - Ambiente sofisticado com vista para as águas cristalinas" 
+                         class="w-full h-[400px] md:h-[500px] object-cover"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    
+                    <!-- Fallback content if image fails to load -->
+                    <div class="w-full h-[400px] md:h-[500px] bg-gradient-to-br from-cyan-100 to-teal-100 flex items-center justify-center" style="display: none;">
+                        <div class="text-center">
+                            <div class="w-24 h-24 mx-auto mb-4">
+                                <svg viewBox="0 0 200 200" class="w-full h-full opacity-60">
+                                    <defs>
+                                        <linearGradient id="fallbackGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%" style="stop-color:#00CED1;stop-opacity:1" />
+                                            <stop offset="100%" style="stop-color:#20B2AA;stop-opacity:1" />
+                                        </linearGradient>
+                                    </defs>
+                                    <rect width="200" height="200" fill="url(#fallbackGradient)" rx="20"/>
+                                    <ellipse cx="100" cy="140" rx="80" ry="40" fill="#87CEEB"/>
+                                    <circle cx="160" cy="40" r="15" fill="#FFD700"/>
+                                    <rect x="45" y="120" width="4" height="60" fill="#8B4513"/>
+                                    <ellipse cx="35" cy="115" rx="12" ry="8" fill="#228B22"/>
+                                    <ellipse cx="55" cy="115" rx="12" ry="8" fill="#228B22"/>
+                                </svg>
+                            </div>
+                            <p class="text-gray-600 font-medium">Vista do Caraúba Beach</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Overlay with gradient -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
+                    
+                    <!-- Text overlay -->
+                    <div class="absolute bottom-8 left-8 right-8 text-white">
+                        <h3 class="font-montserrat text-2xl md:text-3xl font-bold mb-2 flex items-center justify-start gap-3">
+                            <svg class="w-8 h-8 text-cyan-300" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                                <circle cx="16" cy="8" r="2" fill="#FFD700"/>
+                                <path d="M3 18c0-1.1.9-2 2-2h14c1.1 0 2 .9 2 2v2H3v-2z" fill="#F4A460"/>
+                            </svg>
+                            Caraúba Beach
+                        </h3>
+                        <p class="text-lg opacity-90">O cenário perfeito para seu evento especial na Lagoa do Paraíso</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Grid - Primeira linha com 2 imagens maiores -->
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <!-- Nova Imagem 1 - Ambiente Interno Elegante -->
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl card-hover">
+                        <img src="https://img1.wsimg.com/isteam/ip/7230c118-dc99-4d40-b413-9fceacc8f6be/1ffd2b36-128e-4286-a93f-b538a4b90f45.jpg/:/cr=t:2.21%25,l:0%25,w:100%25,h:95.58%25/rs=w:600,h:300,cg:true" 
+                             alt="Interior elegante do Caraúba Beach - Ambiente sofisticado com vista panorâmica" 
+                             class="w-full h-[350px] md:h-[400px] object-cover"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        
+                        <!-- Fallback content if image fails to load -->
+                        <div class="w-full h-[350px] md:h-[400px] bg-gradient-to-br from-amber-100 to-orange-100 flex items-center justify-center" style="display: none;">
+                            <div class="text-center">
+                                <div class="w-20 h-20 mx-auto mb-4">
+                                    <svg viewBox="0 0 200 200" class="w-full h-full opacity-60">
+                                        <defs>
+                                            <linearGradient id="elegantGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                                <stop offset="0%" style="stop-color:#F4A460;stop-opacity:1" />
+                                                <stop offset="100%" style="stop-color:#D2691E;stop-opacity:1" />
+                                            </linearGradient>
+                                        </defs>
+                                        <rect width="200" height="200" fill="url(#elegantGradient)" rx="20"/>
+                                        <rect x="30" y="50" width="140" height="100" fill="#8B4513" rx="15"/>
+                                        <rect x="40" y="60" width="120" height="80" fill="#DEB887" rx="10"/>
+                                        <circle cx="70" cy="80" r="10" fill="#FFFFFF"/>
+                                        <circle cx="130" cy="80" r="10" fill="#FFFFFF"/>
+                                        <rect x="90" y="120" width="20" height="8" fill="#FFD700" rx="4"/>
+                                    </svg>
+                                </div>
+                                <p class="text-gray-600 font-medium">Interior Elegante</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Overlay with gradient -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+                        
+                        <!-- Text overlay -->
+                        <div class="absolute bottom-8 left-8 right-8 text-white">
+                            <h3 class="font-montserrat text-xl md:text-2xl font-bold mb-3 flex items-center gap-3">
+                                <svg class="w-7 h-7 text-amber-300" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l2.4 7.2h7.6l-6 4.8 2.4 7.2L12 17.6 5.6 21.2 8 14l-6-4.8h7.6L12 2z"/>
+                                    <circle cx="12" cy="12" r="1" fill="#FFF" opacity="0.8"/>
+                                    <circle cx="8" cy="8" r="0.5" fill="#FFF" opacity="0.6"/>
+                                    <circle cx="16" cy="8" r="0.5" fill="#FFF" opacity="0.6"/>
+                                    <circle cx="8" cy="16" r="0.5" fill="#FFF" opacity="0.6"/>
+                                    <circle cx="16" cy="16" r="0.5" fill="#FFF" opacity="0.6"/>
+                                </svg>
+                                Interior Elegante
+                            </h3>
+                            <p class="text-base opacity-90">Ambiente sofisticado com vista panorâmica</p>
+                        </div>
+                    </div>
+
+                    <!-- Nova Imagem 2 - Vista Panorâmica -->
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl card-hover">
+                        <img src="https://img1.wsimg.com/isteam/ip/7230c118-dc99-4d40-b413-9fceacc8f6be/QJO09838.jpg/:/rs=w:1160" 
+                             alt="Vista panorâmica do Caraúba Beach - Cenário completo da lagoa e estrutura" 
+                             class="w-full h-[350px] md:h-[400px] object-cover"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        
+                        <!-- Fallback content if image fails to load -->
+                        <div class="w-full h-[350px] md:h-[400px] bg-gradient-to-br from-cyan-100 to-blue-100 flex items-center justify-center" style="display: none;">
+                            <div class="text-center">
+                                <div class="w-20 h-20 mx-auto mb-4">
+                                    <svg viewBox="0 0 200 200" class="w-full h-full opacity-60">
+                                        <defs>
+                                            <linearGradient id="panoramicGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                                <stop offset="0%" style="stop-color:#87CEEB;stop-opacity:1" />
+                                                <stop offset="100%" style="stop-color:#4682B4;stop-opacity:1" />
+                                            </linearGradient>
+                                        </defs>
+                                        <rect width="200" height="200" fill="url(#panoramicGradient)" rx="20"/>
+                                        <ellipse cx="100" cy="150" rx="90" ry="30" fill="#00CED1"/>
+                                        <rect x="20" y="120" width="160" height="40" fill="#8B4513" rx="20"/>
+                                        <circle cx="170" cy="30" r="18" fill="#FFD700"/>
+                                        <rect x="40" y="100" width="6" height="40" fill="#228B22"/>
+                                        <ellipse cx="30" cy="95" rx="15" ry="10" fill="#32CD32"/>
+                                        <ellipse cx="50" cy="95" rx="15" ry="10" fill="#32CD32"/>
+                                    </svg>
+                                </div>
+                                <p class="text-gray-600 font-medium">Vista Panorâmica</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Overlay with gradient -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+                        
+                        <!-- Text overlay -->
+                        <div class="absolute bottom-8 left-8 right-8 text-white">
+                            <h3 class="font-montserrat text-xl md:text-2xl font-bold mb-3 flex items-center gap-3">
+                                <svg class="w-7 h-7 text-cyan-300" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                                    <circle cx="16" cy="8" r="2" fill="#FFD700"/>
+                                </svg>
+                                Vista Panorâmica
+                            </h3>
+                            <p class="text-base opacity-90">Cenário completo da lagoa e estrutura</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Segunda linha com 5 imagens menores -->
+                <div class="grid md:grid-cols-3 lg:grid-cols-5 gap-6">
+                    <!-- Vista Externa -->
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl card-hover">
+                        <img src="https://lh3.googleusercontent.com/p/AF1QipNExjUbn29zDRjbq5r1bIcsznXJEUboWzaCDenx=s1360-w1360-h1020-rw" 
+                             alt="Vista externa do Caraúba Beach - Ambiente à beira da lagoa com estrutura completa" 
+                             class="w-full h-[280px] md:h-[320px] object-cover"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        
+                        <!-- Fallback content if image fails to load -->
+                        <div class="w-full h-[280px] md:h-[320px] bg-gradient-to-br from-cyan-100 to-teal-100 flex items-center justify-center" style="display: none;">
+                            <div class="text-center">
+                                <div class="w-16 h-16 mx-auto mb-3">
+                                    <svg viewBox="0 0 200 200" class="w-full h-full opacity-60">
+                                        <defs>
+                                            <linearGradient id="exteriorGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                                <stop offset="0%" style="stop-color:#87CEEB;stop-opacity:1" />
+                                                <stop offset="100%" style="stop-color:#20B2AA;stop-opacity:1" />
+                                            </linearGradient>
+                                        </defs>
+                                        <rect width="200" height="200" fill="url(#exteriorGradient)" rx="20"/>
+                                        <rect x="40" y="120" width="120" height="60" fill="#8B4513" rx="10"/>
+                                        <ellipse cx="100" cy="160" rx="80" ry="20" fill="#00CED1"/>
+                                        <circle cx="160" cy="40" r="12" fill="#FFD700"/>
+                                    </svg>
+                                </div>
+                                <p class="text-gray-600 font-medium text-sm">Vista Externa</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Overlay with gradient -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+                        
+                        <!-- Text overlay -->
+                        <div class="absolute bottom-6 left-6 right-6 text-white">
+                            <h3 class="font-montserrat text-lg font-bold mb-2 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-cyan-300" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                                </svg>
+                                Vista Externa
+                            </h3>
+                            <p class="text-sm opacity-90">Estrutura à beira da lagoa</p>
+                        </div>
+                    </div>
+
+                    <!-- Interior Aconchegante -->
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl card-hover">
+                        <img src="https://lh3.googleusercontent.com/gps-cs-s/AC9h4npZYWVjr0wjRUYDe9mQGyljPKYmyqgc0X_qqTiowTvYMs3hs7nZlKXyE6IS0pWUtdNwgThejeLdO65WUOZfe-uMof9QJWcfPlHyCAIsZpnSZEalc915UMJWSIOsweMae5GX4uwU=s1360-w1360-h1020-rw" 
+                             alt="Interior do Caraúba Beach - Ambiente aconchegante com decoração sofisticada" 
+                             class="w-full h-[280px] md:h-[320px] object-cover gallery-image"
+                             data-gallery="main"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        
+                        <!-- Fallback content if image fails to load -->
+                        <div class="w-full h-[280px] md:h-[320px] bg-gradient-to-br from-amber-100 to-orange-100 flex items-center justify-center" style="display: none;">
+                            <div class="text-center">
+                                <div class="w-16 h-16 mx-auto mb-3">
+                                    <svg viewBox="0 0 200 200" class="w-full h-full opacity-60">
+                                        <defs>
+                                            <linearGradient id="interiorGradient2" x1="0%" y1="0%" x2="0%" y2="100%">
+                                                <stop offset="0%" style="stop-color:#F4A460;stop-opacity:1" />
+                                                <stop offset="100%" style="stop-color:#D2691E;stop-opacity:1" />
+                                            </linearGradient>
+                                        </defs>
+                                        <rect width="200" height="200" fill="url(#interiorGradient2)" rx="20"/>
+                                        <rect x="40" y="60" width="120" height="80" fill="#8B4513" rx="10"/>
+                                        <rect x="50" y="70" width="100" height="60" fill="#DEB887" rx="5"/>
+                                        <circle cx="80" cy="90" r="8" fill="#FFFFFF"/>
+                                        <circle cx="120" cy="90" r="8" fill="#FFFFFF"/>
+                                    </svg>
+                                </div>
+                                <p class="text-gray-600 font-medium text-sm">Interior Aconchegante</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Overlay with gradient -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+                        
+                        <!-- Text overlay -->
+                        <div class="absolute bottom-6 left-6 right-6 text-white">
+                            <h3 class="font-montserrat text-lg font-bold mb-2 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-yellow-300" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l2.4 7.2h7.6l-6 4.8 2.4 7.2L12 17.6 5.6 21.2 8 14l-6-4.8h7.6L12 2z"/>
+                                    <circle cx="12" cy="12" r="1" fill="#FFF" opacity="0.8"/>
+                                </svg>
+                                Interior Aconchegante
+                            </h3>
+                            <p class="text-sm opacity-90">Decoração sofisticada</p>
+                        </div>
+                    </div>
+
+                    <!-- Experiência Gastronômica -->
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl card-hover">
+                        <img src="https://lh3.googleusercontent.com/gps-cs-s/AC9h4nrAqyDSV5AkoRPIdFsvpcahNHXINg0zGDvPQ0QWQmoVdv6a8zB4BXSyT5h8gjktLafNPRWUL9-yqaIFfhpL3J_YNTzTBWTPbEkSZaJzSd7sQMQz061FQr8s_-83fIgY2eK_0Nn2=s1360-w1360-h1020-rw" 
+                             alt="Ambiente gastronômico do Caraúba Beach - Mesa preparada com vista para a lagoa" 
+                             class="w-full h-[280px] md:h-[320px] object-cover gallery-image"
+                             data-gallery="main"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        
+                        <!-- Fallback content if image fails to load -->
+                        <div class="w-full h-[280px] md:h-[320px] bg-gradient-to-br from-rose-100 to-pink-100 flex items-center justify-center" style="display: none;">
+                            <div class="text-center">
+                                <div class="w-16 h-16 mx-auto mb-3">
+                                    <svg viewBox="0 0 200 200" class="w-full h-full opacity-60">
+                                        <defs>
+                                            <linearGradient id="diningGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                                <stop offset="0%" style="stop-color:#F8BBD9;stop-opacity:1" />
+                                                <stop offset="100%" style="stop-color:#E91E63;stop-opacity:1" />
+                                            </linearGradient>
+                                        </defs>
+                                        <rect width="200" height="200" fill="url(#diningGradient)" rx="20"/>
+                                        <ellipse cx="100" cy="120" rx="70" ry="25" fill="#8B4513"/>
+                                        <circle cx="70" cy="115" r="15" fill="#FFFFFF" stroke="#E0E0E0" stroke-width="2"/>
+                                        <circle cx="130" cy="115" r="15" fill="#FFFFFF" stroke="#E0E0E0" stroke-width="2"/>
+                                        <rect x="90" y="100" width="8" height="15" fill="#87CEEB" rx="4"/>
+                                        <rect x="110" y="100" width="8" height="15" fill="#87CEEB" rx="4"/>
+                                        <circle cx="100" cy="110" r="3" fill="#FFD700"/>
+                                    </svg>
+                                </div>
+                                <p class="text-gray-600 font-medium text-sm">Experiência Gastronômica</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Overlay with gradient -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+                        
+                        <!-- Text overlay -->
+                        <div class="absolute bottom-6 left-6 right-6 text-white">
+                            <h3 class="font-montserrat text-lg font-bold mb-2 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-orange-300" fill="currentColor" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="10" fill="#F5F5F5" stroke="currentColor" stroke-width="1"/>
+                                    <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.3"/>
+                                    <ellipse cx="10" cy="10" rx="2" ry="1.5" fill="#FF6B47"/>
+                                    <ellipse cx="14" cy="14" rx="2" ry="1.5" fill="#FF6B47"/>
+                                    <circle cx="8" cy="14" r="1" fill="#4ADE80"/>
+                                    <circle cx="16" cy="10" r="1" fill="#4ADE80"/>
+                                </svg>
+                                Experiência Gastronômica
+                            </h3>
+                            <p class="text-sm opacity-90">Mesa com vista para lagoa</p>
+                        </div>
+                    </div>
+
+                    <!-- Nova Imagem 1 - Ambiente Especial -->
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl card-hover">
+                        <img src="https://lh3.googleusercontent.com/p/AF1QipMkbaYTV4Od8zMch05BwxbVUiRSVlBixDWCpmU3=s1360-w1360-h1020-rw" 
+                             alt="Ambiente especial do Caraúba Beach - Vista única da estrutura e lagoa" 
+                             class="w-full h-[280px] md:h-[320px] object-cover gallery-image"
+                             data-gallery="main"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        
+                        <!-- Fallback content if image fails to load -->
+                        <div class="w-full h-[280px] md:h-[320px] bg-gradient-to-br from-blue-100 to-indigo-100 flex items-center justify-center" style="display: none;">
+                            <div class="text-center">
+                                <div class="w-16 h-16 mx-auto mb-3">
+                                    <svg viewBox="0 0 200 200" class="w-full h-full opacity-60">
+                                        <defs>
+                                            <linearGradient id="specialGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                                <stop offset="0%" style="stop-color:#DBEAFE;stop-opacity:1" />
+                                                <stop offset="100%" style="stop-color:#3B82F6;stop-opacity:1" />
+                                            </linearGradient>
+                                        </defs>
+                                        <rect width="200" height="200" fill="url(#specialGradient)" rx="20"/>
+                                        <ellipse cx="100" cy="150" rx="85" ry="30" fill="#1E40AF"/>
+                                        <rect x="30" y="120" width="140" height="40" fill="#8B4513" rx="15"/>
+                                        <circle cx="170" cy="35" r="15" fill="#FCD34D"/>
+                                    </svg>
+                                </div>
+                                <p class="text-gray-600 font-medium text-sm">Ambiente Especial</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Overlay with gradient -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+                        
+                        <!-- Text overlay -->
+                        <div class="absolute bottom-6 left-6 right-6 text-white">
+                            <h3 class="font-montserrat text-lg font-bold mb-2 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-blue-300" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l2.4 7.2h7.6l-6 4.8 2.4 7.2L12 17.6 5.6 21.2 8 14l-6-4.8h7.6L12 2z"/>
+                                    <circle cx="12" cy="12" r="1" fill="#FFF" opacity="0.8"/>
+                                </svg>
+                                Ambiente Especial
+                            </h3>
+                            <p class="text-sm opacity-90">Vista única da estrutura</p>
+                        </div>
+                    </div>
+
+                    <!-- Nova Imagem 2 - Cenário Completo -->
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl card-hover">
+                        <img src="https://lh3.googleusercontent.com/p/AF1QipMC5SbGnLjx5cs_hgVQBeAdtvQcs2m37DykYk9P=s1360-w1360-h1020-rw" 
+                             alt="Cenário completo do Caraúba Beach - Visão ampla do restaurante e lagoa" 
+                             class="w-full h-[280px] md:h-[320px] object-cover gallery-image"
+                             data-gallery="main"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        
+                        <!-- Fallback content if image fails to load -->
+                        <div class="w-full h-[280px] md:h-[320px] bg-gradient-to-br from-green-100 to-emerald-100 flex items-center justify-center" style="display: none;">
+                            <div class="text-center">
+                                <div class="w-16 h-16 mx-auto mb-3">
+                                    <svg viewBox="0 0 200 200" class="w-full h-full opacity-60">
+                                        <defs>
+                                            <linearGradient id="completeGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                                <stop offset="0%" style="stop-color:#DCFCE7;stop-opacity:1" />
+                                                <stop offset="100%" style="stop-color:#059669;stop-opacity:1" />
+                                            </linearGradient>
+                                        </defs>
+                                        <rect width="200" height="200" fill="url(#completeGradient)" rx="20"/>
+                                        <ellipse cx="100" cy="160" rx="90" ry="25" fill="#047857"/>
+                                        <rect x="20" y="130" width="160" height="35" fill="#92400E" rx="12"/>
+                                        <circle cx="165" cy="40" r="12" fill="#FBBF24"/>
+                                        <rect x="35" y="110" width="5" height="35" fill="#166534"/>
+                                        <ellipse cx="25" cy="105" rx="12" ry="8" fill="#22C55E"/>
+                                        <ellipse cx="45" cy="105" rx="12" ry="8" fill="#22C55E"/>
+                                    </svg>
+                                </div>
+                                <p class="text-gray-600 font-medium text-sm">Cenário Completo</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Overlay with gradient -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+                        
+                        <!-- Text overlay -->
+                        <div class="absolute bottom-6 left-6 right-6 text-white">
+                            <h3 class="font-montserrat text-lg font-bold mb-2 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-green-300" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                Cenário Completo
+                            </h3>
+                            <p class="text-sm opacity-90">Visão ampla do restaurante</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                <!-- Beach View -->
+                <div class="bg-gradient-to-br from-slate-100 to-stone-100 rounded-2xl p-8 text-center card-hover">
+                    <div class="w-20 h-20 mx-auto mb-6">
+                        <svg viewBox="0 0 200 200" class="w-full h-full">
+                            <!-- Sky -->
+                            <defs>
+                                <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#87CEEB;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#E0F6FF;stop-opacity:1" />
+                                </linearGradient>
+                                <linearGradient id="waterGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#00CED1;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#20B2AA;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            <!-- Background -->
+                            <rect width="200" height="200" fill="url(#skyGradient)" rx="20"/>
+                            <!-- Water -->
+                            <ellipse cx="100" cy="140" rx="80" ry="40" fill="url(#waterGradient)"/>
+                            <!-- Sun -->
+                            <circle cx="160" cy="40" r="15" fill="#FFD700"/>
+                            <!-- Sun rays -->
+                            <g stroke="#FFD700" stroke-width="2" opacity="0.7">
+                                <line x1="160" y1="15" x2="160" y2="25"/>
+                                <line x1="185" y1="40" x2="175" y2="40"/>
+                                <line x1="177" y1="23" x2="170" y2="30"/>
+                                <line x1="177" y1="57" x2="170" y2="50"/>
+                            </g>
+                            <!-- Palm tree -->
+                            <rect x="45" y="120" width="4" height="60" fill="#8B4513"/>
+                            <ellipse cx="35" cy="115" rx="12" ry="8" fill="#228B22"/>
+                            <ellipse cx="55" cy="115" rx="12" ry="8" fill="#228B22"/>
+                            <ellipse cx="47" cy="105" rx="10" ry="12" fill="#228B22"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-montserrat text-xl font-bold text-gray-800 mb-3">Vista para a Lagoa</h3>
+                    <p class="text-gray-600">Ambiente privilegiado com vista direta para as águas cristalinas da Lagoa do Paraíso</p>
+                </div>
+                
+                <!-- Restaurant Ambiance -->
+                <div class="bg-gradient-to-br from-emerald-100 to-teal-100 rounded-2xl p-8 text-center card-hover">
+                    <div class="w-20 h-20 mx-auto mb-6">
+                        <svg viewBox="0 0 200 200" class="w-full h-full">
+                            <defs>
+                                <linearGradient id="tableGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#D2691E;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#8B4513;stop-opacity:1" />
+                                </linearGradient>
+                                <linearGradient id="backgroundGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#F0F8FF;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#E6F3FF;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            <!-- Background -->
+                            <rect width="200" height="200" fill="url(#backgroundGradient)" rx="20"/>
+                            <!-- Table -->
+                            <ellipse cx="100" cy="120" rx="60" ry="20" fill="url(#tableGradient)"/>
+                            <!-- Plates -->
+                            <circle cx="80" cy="115" r="12" fill="#FFFFFF" stroke="#E0E0E0" stroke-width="2"/>
+                            <circle cx="120" cy="115" r="12" fill="#FFFFFF" stroke="#E0E0E0" stroke-width="2"/>
+                            <!-- Glasses -->
+                            <rect x="85" y="100" width="6" height="12" fill="#87CEEB" rx="3"/>
+                            <rect x="125" y="100" width="6" height="12" fill="#87CEEB" rx="3"/>
+                            <!-- Candle -->
+                            <rect x="98" y="105" width="4" height="8" fill="#FFD700"/>
+                            <ellipse cx="100" cy="105" rx="2" ry="1" fill="#FF4500"/>
+                            <!-- Chairs -->
+                            <rect x="70" y="140" width="8" height="20" fill="#8B4513" rx="2"/>
+                            <rect x="122" y="140" width="8" height="20" fill="#8B4513" rx="2"/>
+                            <!-- Decorative plants -->
+                            <circle cx="40" cy="60" r="8" fill="#228B22"/>
+                            <circle cx="160" cy="60" r="8" fill="#228B22"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-montserrat text-xl font-bold text-gray-800 mb-3">Ambiente Sofisticado</h3>
+                    <p class="text-gray-600">Decoração elegante que combina o charme rústico com o conforto moderno</p>
+                </div>
+                
+                <!-- Menu Experience -->
+                <div class="bg-gradient-to-br from-amber-100 to-yellow-100 rounded-2xl p-8 text-center card-hover">
+                    <div class="w-20 h-20 mx-auto mb-6">
+                        <svg viewBox="0 0 200 200" class="w-full h-full">
+                            <defs>
+                                <linearGradient id="plateGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#F5F5F5;stop-opacity:1" />
+                                </linearGradient>
+                                <linearGradient id="shrimpGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#FF6347;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#FF4500;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            <!-- Background -->
+                            <rect width="200" height="200" fill="#FFF8DC" rx="20"/>
+                            <!-- Main plate -->
+                            <circle cx="100" cy="100" r="60" fill="url(#plateGradient)" stroke="#E0E0E0" stroke-width="3"/>
+                            <!-- Shrimp -->
+                            <ellipse cx="85" cy="90" rx="15" ry="8" fill="url(#shrimpGradient)"/>
+                            <ellipse cx="115" cy="110" rx="15" ry="8" fill="url(#shrimpGradient)"/>
+                            <ellipse cx="100" cy="85" rx="12" ry="6" fill="url(#shrimpGradient)"/>
+                            <!-- Garnish -->
+                            <circle cx="70" cy="110" r="4" fill="#32CD32"/>
+                            <circle cx="130" cy="90" r="4" fill="#32CD32"/>
+                            <circle cx="90" cy="120" r="3" fill="#FFD700"/>
+                            <circle cx="110" cy="75" r="3" fill="#FFD700"/>
+                            <!-- Lemon slice -->
+                            <circle cx="120" cy="120" r="8" fill="#FFFF00" opacity="0.8"/>
+                            <g stroke="#FFA500" stroke-width="1" opacity="0.6">
+                                <line x1="120" y1="112" x2="120" y2="128"/>
+                                <line x1="112" y1="120" x2="128" y2="120"/>
+                                <line x1="115" y1="115" x2="125" y2="125"/>
+                                <line x1="125" y1="115" x2="115" y2="125"/>
+                            </g>
+                            <!-- Fork and knife -->
+                            <rect x="40" y="90" width="2" height="20" fill="#C0C0C0"/>
+                            <rect x="38" y="88" width="6" height="4" fill="#C0C0C0"/>
+                            <rect x="158" y="90" width="2" height="20" fill="#C0C0C0"/>
+                            <polygon points="157,88 161,88 159,92" fill="#C0C0C0"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-montserrat text-xl font-bold text-gray-800 mb-3">Cardápio Especial</h3>
+                    <p class="text-gray-600">Pratos únicos com frutos do mar frescos e sabores autênticos da região</p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="https://caraubabeach.com.br/" target="_blank" class="inline-flex items-center gap-3 bg-gradient-to-r from-cyan-600 to-teal-600 text-white font-bold py-4 px-8 rounded-2xl text-lg font-montserrat hover:from-cyan-700 hover:to-teal-700 transition-all duration-300 card-hover">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        Ver Mais Fotos no Site
+                    </a>
+                    <button onclick="scrollToReservation()" class="inline-flex items-center gap-3 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold py-4 px-8 rounded-2xl text-lg font-montserrat hover:from-emerald-700 hover:to-teal-700 transition-all duration-300 card-hover">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        Reserve seu Evento
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="py-20 bg-gradient-to-br from-slate-50 to-gray-50 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute top-10 left-20 w-24 h-24 bg-slate-400 rounded-full blur-2xl"></div>
+            <div class="absolute bottom-10 right-20 w-32 h-32 bg-gray-400 rounded-full blur-2xl"></div>
+        </div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="font-montserrat text-4xl md:text-5xl font-bold text-gray-800 mb-8 fade-in">
+                    Sobre <span class="text-gradient">Nós</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed fade-in-delay-1">
+                    Conheça nossa história e a equipe apaixonada que faz do Caraúba Beach um lugar especial
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-16 max-w-7xl mx-auto">
+                <!-- Nossa História -->
+                <div class="fade-in-delay-2">
+                    <div class="bg-white rounded-3xl p-8 shadow-2xl border border-gray-100 card-hover h-full">
+                        <div class="text-center mb-8">
+                            <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-cyan-100 to-teal-200 rounded-full flex items-center justify-center">
+                                <svg class="w-10 h-10 text-cyan-600" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-montserrat text-2xl font-bold text-gray-800 mb-4">Nossa História</h3>
+                        </div>
+                        
+                        <div class="space-y-6 text-gray-600 leading-relaxed">
+                            <p>
+                                Bem-vindo à história do nosso restaurante, uma jornada que começou com uma visão e um profundo amor pela culinária. 
+                                <span class="font-semibold text-cyan-600">Fundado em 2023</span>, nosso restaurante surgiu como um sonho de criar um lugar onde a comida, o ambiente e o serviço se unissem para proporcionar experiências memoráveis.
+                            </p>
+                            
+                            <div class="bg-gradient-to-r from-cyan-50 to-teal-50 rounded-2xl p-6 border-l-4 border-cyan-400">
+                                <p class="text-cyan-800 font-medium">
+                                    <svg class="w-5 h-5 inline-block text-cyan-600 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2l2.4 7.2h7.6l-6 4.8 2.4 7.2L12 17.6 5.6 21.2 8 14l-6-4.8h7.6L12 2z"/>
+                            <circle cx="12" cy="12" r="1.5" fill="#FFF" opacity="0.9"/>
+                            <circle cx="8" cy="8" r="0.8" fill="#FFF" opacity="0.7"/>
+                            <circle cx="16" cy="8" r="0.8" fill="#FFF" opacity="0.7"/>
+                            <circle cx="8" cy="16" r="0.8" fill="#FFF" opacity="0.7"/>
+                            <circle cx="16" cy="16" r="0.8" fill="#FFF" opacity="0.7"/>
+                        </svg>Nossa missão sempre foi clara: oferecer não apenas uma refeição, mas uma experiência gastronômica única na paradisíaca Lagoa do Paraíso.
+                                </p>
+                            </div>
+                            
+                            <p>
+                                Desde o primeiro dia, nos dedicamos a criar um ambiente onde cada detalhe importa - desde a seleção cuidadosa dos ingredientes frescos até o atendimento caloroso que recebe cada visitante. 
+                                Nosso restaurante nasceu da paixão por unir a beleza natural incomparável da região com uma culinária que desperta todos os sentidos.
+                            </p>
+                        </div>
+                        
+                        <div class="mt-8 flex items-center justify-center space-x-4">
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-cyan-600">2023</div>
+                                <div class="text-sm text-gray-500">Fundação</div>
+                            </div>
+                            <div class="w-px h-12 bg-gray-300"></div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-teal-600">1000+</div>
+                                <div class="text-sm text-gray-500">Clientes Satisfeitos</div>
+                            </div>
+                            <div class="w-px h-12 bg-gray-300"></div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-sky-600">365</div>
+                                <div class="text-sm text-gray-500">Dias de Excelência</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nossa Equipe -->
+                <div class="fade-in-delay-3">
+                    <div class="bg-white rounded-3xl p-8 shadow-2xl border border-gray-100 card-hover h-full">
+                        <div class="text-center mb-8">
+                            <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-emerald-100 to-green-200 rounded-full flex items-center justify-center">
+                                <svg class="w-10 h-10 text-emerald-600" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M16 4c0-1.11.89-2 2-2s2 .89 2 2-.89 2-2 2-2-.89-2-2zm4 18v-6h2.5l-2.54-7.63A1.5 1.5 0 0 0 18.5 8H17c-.8 0-1.5.7-1.5 1.5v6c0 .8.7 1.5 1.5 1.5h1v5h2zM12.5 11.5c.83 0 1.5-.67 1.5-1.5s-.67-1.5-1.5-1.5S11 9.17 11 10s.67 1.5 1.5 1.5zM5.5 6c1.11 0 2-.89 2-2s-.89-2-2-2-2 .89-2 2 .89 2 2 2zm2 16v-7H9V9c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v6h1.5v7h4zm7.5-3v-6.5c0-1.1-.9-2-2-2h-1c-.8 0-1.5.7-1.5 1.5V15H12v4h3z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-montserrat text-2xl font-bold text-gray-800 mb-4">Nossa Equipe</h3>
+                        </div>
+                        
+                        <div class="space-y-6 text-gray-600 leading-relaxed">
+                            <p>
+                                Na equipe do nosso restaurante, somos mais do que colegas de trabalho; <span class="font-semibold text-emerald-600">somos uma família apaixonada pela culinária</span> e pela experiência gastronômica excepcional.
+                            </p>
+                            
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-gradient-to-br from-emerald-50 to-green-50 rounded-xl p-4 text-center border border-emerald-200">
+                                    <div class="w-8 h-8 mx-auto mb-2">
+                                        <svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full text-emerald-600">
+                                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                            <circle cx="12" cy="9" r="1.5" fill="#FFF"/>
+                                            <path d="M8 16h8l-1 2H9l-1-2z" fill="#4ADE80"/>
+                                            <rect x="10" y="14" width="4" height="2" fill="#22C55E" rx="1"/>
+                                            <circle cx="10" cy="7" r="0.5" fill="#FFF" opacity="0.8"/>
+                                            <circle cx="14" cy="7" r="0.5" fill="#FFF" opacity="0.8"/>
+                                        </svg>
+                                    </div>
+                                    <div class="font-semibold text-emerald-700 text-sm">Chefs Talentosos</div>
+                                </div>
+                                <div class="bg-gradient-to-br from-blue-50 to-sky-50 rounded-xl p-4 text-center border border-blue-200">
+                                    <div class="w-8 h-8 mx-auto mb-2">
+                                        <svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full text-blue-600">
+                                            <path d="M12 2l-2 7h-2l1 3h6l1-3h-2l-2-7z" fill="#3B82F6"/>
+                                            <ellipse cx="12" cy="13" rx="3" ry="1" fill="#1E40AF"/>
+                                            <path d="M9 14c0 1.5 1.3 3 3 3s3-1.5 3-3" stroke="#1E40AF" stroke-width="0.5" fill="none"/>
+                                            <circle cx="12" cy="15" r="2" fill="none" stroke="#60A5FA" stroke-width="0.3"/>
+                                            <path d="M10 9h4v1h-4z" fill="#DC2626"/>
+                                            <circle cx="11" cy="6" r="0.5" fill="#FFF" opacity="0.8"/>
+                                            <circle cx="13" cy="6" r="0.5" fill="#FFF" opacity="0.8"/>
+                                        </svg>
+                                    </div>
+                                    <div class="font-semibold text-blue-700 text-sm">Sommeliers Experientes</div>
+                                </div>
+                                <div class="bg-gradient-to-br from-amber-50 to-yellow-50 rounded-xl p-4 text-center border border-amber-200">
+                                    <div class="w-8 h-8 mx-auto mb-2">
+                                        <svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full text-amber-600">
+                                            <circle cx="12" cy="7" r="3" fill="#F59E0B"/>
+                                            <path d="M12 11c-3 0-5 2-5 4v6h10v-6c0-2-2-4-5-4z" fill="#D97706"/>
+                                            <rect x="10" y="13" width="4" height="8" fill="#92400E"/>
+                                            <rect x="9" y="15" width="6" height="1" fill="#FFF" opacity="0.3"/>
+                                            <circle cx="10" cy="6" r="0.5" fill="#FFF" opacity="0.8"/>
+                                            <circle cx="14" cy="6" r="0.5" fill="#FFF" opacity="0.8"/>
+                                            <path d="M11 8h2v1h-2z" fill="#FFF" opacity="0.6"/>
+                                        </svg>
+                                    </div>
+                                    <div class="font-semibold text-amber-700 text-sm">Garçons Atenciosos</div>
+                                </div>
+                                <div class="bg-gradient-to-br from-rose-50 to-pink-50 rounded-xl p-4 text-center border border-rose-200">
+                                    <div class="w-8 h-8 mx-auto mb-2">
+                                        <svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full text-rose-600">
+                                            <circle cx="12" cy="7" r="3" fill="#E11D48"/>
+                                            <path d="M12 11c-3 0-5 2-5 4v6h10v-6c0-2-2-4-5-4z" fill="#BE185D"/>
+                                            <path d="M8 16h8l-1 2H9l-1-2z" fill="#F472B6"/>
+                                            <rect x="10" y="14" width="4" height="2" fill="#EC4899" rx="1"/>
+                                            <circle cx="10" cy="6" r="0.5" fill="#FFF" opacity="0.8"/>
+                                            <circle cx="14" cy="6" r="0.5" fill="#FFF" opacity="0.8"/>
+                                            <path d="M11 8h2v0.5h-2z" fill="#FFF" opacity="0.6"/>
+                                        </svg>
+                                    </div>
+                                    <div class="font-semibold text-rose-700 text-sm">Equipe Dedicada</div>
+                                </div>
+                            </div>
+                            
+                            <p>
+                                Cada membro da nossa equipe traz um conjunto único de habilidades e paixões para a mesa. Trabalhamos em conjunto para garantir que <span class="font-semibold text-green-600">cada prato seja uma obra-prima e cada visita seja memorável</span>.
+                            </p>
+                            
+                            <div class="bg-gradient-to-r from-emerald-50 to-green-50 rounded-2xl p-6 border-l-4 border-emerald-400">
+                                <p class="text-emerald-800 font-medium">
+                                    <svg class="w-5 h-5 inline-block text-emerald-600 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2l2.4 7.2h7.6l-6 4.8 2.4 7.2L12 17.6 5.6 21.2 8 14l-6-4.8h7.6L12 2z"/>
+                                <circle cx="12" cy="12" r="1" fill="#FFF" opacity="0.8"/>
+                                <circle cx="8" cy="8" r="0.5" fill="#FFF" opacity="0.6"/>
+                                <circle cx="16" cy="8" r="0.5" fill="#FFF" opacity="0.6"/>
+                                <circle cx="8" cy="16" r="0.5" fill="#FFF" opacity="0.6"/>
+                                <circle cx="16" cy="16" r="0.5" fill="#FFF" opacity="0.6"/>
+                                <circle cx="6" cy="12" r="0.3" fill="#FFF" opacity="0.4"/>
+                                <circle cx="18" cy="12" r="0.3" fill="#FFF" opacity="0.4"/>
+                                <circle cx="12" cy="6" r="0.3" fill="#FFF" opacity="0.4"/>
+                                <circle cx="12" cy="18" r="0.3" fill="#FFF" opacity="0.4"/>
+                            </svg>Estamos comprometidos com a excelência e a inovação, buscando constantemente aprimorar nossas habilidades para oferecer o melhor em sabor e serviço.
+                                </p>
+                            </div>
+                            
+                            <p class="text-center font-medium text-gray-700">
+                                Acreditamos que a verdadeira magia da gastronomia está na dedicação e no talento de nossa equipe. 
+                                <span class="text-emerald-600 font-semibold">Estamos ansiosos para recebê-lo e compartilhar nossa paixão pela comida e hospitalidade!</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Valores e Compromissos -->
+            <div class="mt-16 max-w-6xl mx-auto">
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Excelência -->
+                    <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 text-center card-hover fade-in-delay-2">
+                        <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-yellow-100 to-amber-200 rounded-full flex items-center justify-center">
+                            <svg class="w-8 h-8 text-amber-600" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2l2.4 7.2h7.6l-6 4.8 2.4 7.2L12 17.6 5.6 21.2 8 14l-6-4.8h7.6L12 2z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-montserrat text-xl font-bold text-gray-800 mb-3">Excelência</h4>
+                        <p class="text-gray-600 text-sm">
+                            Buscamos a perfeição em cada detalhe, desde a seleção dos ingredientes até o atendimento personalizado
+                        </p>
+                    </div>
+
+                    <!-- Inovação -->
+                    <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 text-center card-hover fade-in-delay-3">
+                        <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-purple-100 to-indigo-200 rounded-full flex items-center justify-center">
+                            <svg class="w-8 h-8 text-purple-600" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 21c0 .5.4 1 1 1h4c.6 0 1-.5 1-1v-1H9v1zm3-19C8.1 2 5 5.1 5 9c0 2.4 1.2 4.5 3 5.7V17c0 .5.4 1 1 1h6c.6 0 1-.5 1-1v-2.3c1.8-1.3 3-3.4 3-5.7 0-3.9-3.1-7-7-7z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-montserrat text-xl font-bold text-gray-800 mb-3">Inovação</h4>
+                        <p class="text-gray-600 text-sm">
+                            Constantemente criamos novos pratos e experiências, mantendo a tradição com um toque moderno
+                        </p>
+                    </div>
+
+                    <!-- Hospitalidade -->
+                    <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 text-center card-hover fade-in-delay-3">
+                        <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-red-100 to-pink-200 rounded-full flex items-center justify-center">
+                            <svg class="w-8 h-8 text-red-600" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-montserrat text-xl font-bold text-gray-800 mb-3">Hospitalidade</h4>
+                        <p class="text-gray-600 text-sm">
+                            Cada cliente é recebido como família, criando um ambiente acolhedor e memorável
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <div class="bg-gradient-to-r from-cyan-50 to-teal-50 rounded-3xl p-8 border border-cyan-200 max-w-4xl mx-auto">
+                    <h4 class="font-montserrat text-2xl font-bold text-gray-800 mb-4 flex items-center justify-center gap-3">
+                        <svg class="w-8 h-8 text-cyan-600" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/>
+                            <circle cx="12" cy="10" r="1.5" fill="#FFF" opacity="0.9"/>
+                            <rect x="9" y="15" width="1.5" height="3" fill="#FFF" opacity="0.7"/>
+                            <rect x="13.5" y="15" width="1.5" height="3" fill="#FFF" opacity="0.7"/>
+                            <path d="M8 14h8v1H8z" fill="#FFF" opacity="0.5"/>
+                            <circle cx="7" cy="8" r="0.8" fill="#FFD700" opacity="0.8"/>
+                            <circle cx="17" cy="8" r="0.8" fill="#FFD700" opacity="0.8"/>
+                            <path d="M10 6h4v1h-4z" fill="#FFF" opacity="0.6"/>
+                        </svg>
+                        Sinta-se em Casa
+                    </h4>
+                    <p class="text-gray-700 text-lg leading-relaxed">
+                        Nossa equipe está aqui para tornar sua experiência verdadeiramente especial. 
+                        Venha descobrir por que o Caraúba Beach é mais do que um restaurante - é um lar gastronômico na Lagoa do Paraíso.
+                    </p>
+                    <div class="mt-6">
+                        <button onclick="scrollToReservation()" class="inline-flex items-center gap-3 bg-gradient-to-r from-cyan-600 to-teal-600 text-white font-bold py-4 px-8 rounded-2xl text-lg font-montserrat hover:from-cyan-700 hover:to-teal-700 transition-all duration-300 card-hover">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                            Venha nos Conhecer
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ticket Purchase Section -->
+    <section class="py-20 bg-gradient-to-br from-orange-50 to-amber-50 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute top-10 left-20 w-24 h-24 bg-orange-400 rounded-full blur-2xl"></div>
+            <div class="absolute bottom-10 right-20 w-32 h-32 bg-amber-400 rounded-full blur-2xl"></div>
+        </div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="font-montserrat text-4xl md:text-5xl font-bold text-gray-800 mb-8 fade-in flex items-center justify-center gap-4">
+                    <svg class="w-12 h-12 text-orange-600" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M22 10V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v4c1.1 0 2 .9 2 2s-.9 2-2 2v4c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2v-4c-1.1 0-2-.9-2-2s.9-2 2-2z"/>
+                        <circle cx="12" cy="12" r="3" fill="#FFF"/>
+                        <circle cx="8" cy="8" r="1" fill="#FFF" opacity="0.8"/>
+                        <circle cx="16" cy="8" r="1" fill="#FFF" opacity="0.8"/>
+                        <circle cx="8" cy="16" r="1" fill="#FFF" opacity="0.8"/>
+                        <circle cx="16" cy="16" r="1" fill="#FFF" opacity="0.8"/>
+                        <rect x="10" y="6" width="4" height="1" fill="#FFF" opacity="0.6"/>
+                        <rect x="10" y="17" width="4" height="1" fill="#FFF" opacity="0.6"/>
+                    </svg>
+                    <span class="text-gradient">Ingressos</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed fade-in-delay-1">
+                    Garante seu acesso ao Caraúba Beach e desfrute de toda nossa experiência gastronômica 
+                    com vista privilegiada para a Lagoa do Paraíso
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto mb-12">
+                <!-- Ingresso Inteira -->
+                <div class="bg-white rounded-3xl p-8 shadow-2xl border border-gray-100 card-hover fade-in-delay-2 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-orange-100 to-orange-200 rounded-full -translate-y-16 translate-x-16 opacity-50"></div>
+                    <div class="relative z-10">
+                        <div class="text-center mb-6">
+                            <div class="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-orange-100 to-orange-200 rounded-full flex items-center justify-center">
+                                <svg class="w-10 h-10 text-orange-600" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M22 10V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v4c1.1 0 2 .9 2 2s-.9 2-2 2v4c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2v-4c-1.1 0-2-.9-2-2s.9-2 2-2zm-9 7.5h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2v-2h2v2z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-montserrat text-2xl font-bold text-gray-800 mb-2">Ingresso Inteira</h3>
+                            <div class="text-4xl font-bold text-orange-600 mb-2">R$ 30,00</div>
+                            <p class="text-gray-600">Acesso completo ao restaurante</p>
+                        </div>
+
+                        <div class="space-y-3 mb-8">
+                            <div class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                <span class="text-gray-700">Acesso ao ambiente</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                <span class="text-gray-700">Vista privilegiada da lagoa</span>
+                            </div>
+                        </div>
+
+                        <button onclick="openTicketModal('inteira')" class="w-full bg-gradient-to-r from-orange-600 to-amber-600 py-4 px-6 text-white font-bold rounded-2xl text-lg font-montserrat hover:from-orange-700 hover:to-amber-700 transition-all duration-300 flex items-center justify-center gap-3">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M7 4V2C7 1.45 7.45 1 8 1H16C16.55 1 17 1.45 17 2V4H20C20.55 4 21 4.45 21 5S20.55 6 20 6H19V19C19 20.1 18.1 21 17 21H7C5.9 21 5 20.1 5 19V6H4C3.45 6 3 5.55 3 5S3.45 4 4 4H7ZM9 3V4H15V3H9ZM7 6V19H17V6H7Z"/>
+                                <circle cx="12" cy="10" r="2" fill="#FFF"/>
+                                <rect x="9" y="13" width="6" height="1" fill="#FFF" rx="0.5"/>
+                                <rect x="10" y="15" width="4" height="1" fill="#FFF" rx="0.5"/>
+                            </svg>
+                            Comprar Ingresso
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Ingresso Meia -->
+                <div class="bg-white rounded-3xl p-8 shadow-2xl border border-gray-100 card-hover fade-in-delay-3 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-green-100 to-emerald-200 rounded-full -translate-y-16 translate-x-16 opacity-50"></div>
+                    <div class="relative z-10">
+                        <div class="text-center mb-6">
+                            <div class="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-green-100 to-emerald-200 rounded-full flex items-center justify-center">
+                                <svg class="w-10 h-10 text-green-600" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M22 10V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v4c1.1 0 2 .9 2 2s-.9 2-2 2v4c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2v-4c-1.1 0-2-.9-2-2s.9-2 2-2zM11 17H9v-2h2v2zm0-4H9v-2h2v2zm0-4H9V7h2v2zm4 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V7h2v2z"/>
+                                    <path d="M15 12h-3v-2h3v2z" fill="#FFF"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-montserrat text-2xl font-bold text-gray-800 mb-2">Ingresso Meia</h3>
+                            <div class="text-4xl font-bold text-green-600 mb-2">R$ 15,00</div>
+                            <p class="text-gray-600">Para estudantes, idosos e crianças</p>
+                        </div>
+
+                        <div class="space-y-3 mb-8">
+                            <div class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                <span class="text-gray-700">Acesso ao ambiente</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                <span class="text-gray-700">Vista privilegiada da lagoa</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-amber-500" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                <span class="text-gray-700 text-sm">Necessária apresentação de documento</span>
+                            </div>
+                        </div>
+
+                        <button onclick="openTicketModal('meia')" class="w-full bg-gradient-to-r from-green-600 to-emerald-600 py-4 px-6 text-white font-bold rounded-2xl text-lg font-montserrat hover:from-green-700 hover:to-emerald-700 transition-all duration-300 flex items-center justify-center gap-3">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M7 4V2C7 1.45 7.45 1 8 1H16C16.55 1 17 1.45 17 2V4H20C20.55 4 21 4.45 21 5S20.55 6 20 6H19V19C19 20.1 18.1 21 17 21H7C5.9 21 5 20.1 5 19V6H4C3.45 6 3 5.55 3 5S3.45 4 4 4H7ZM9 3V4H15V3H9ZM7 6V19H17V6H7Z"/>
+                                <circle cx="12" cy="10" r="2" fill="#FFF"/>
+                                <rect x="9" y="13" width="6" height="1" fill="#FFF" rx="0.5"/>
+                                <rect x="10" y="15" width="4" height="1" fill="#FFF" rx="0.5"/>
+                            </svg>
+                            Comprar Ingresso
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Área VIP -->
+                <div class="bg-white rounded-3xl p-8 shadow-2xl border-2 border-purple-200 card-hover fade-in-delay-3 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-purple-100 to-pink-200 rounded-full -translate-y-16 translate-x-16 opacity-50"></div>
+                    <div class="absolute top-4 right-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white px-3 py-1 rounded-full text-xs font-bold">
+                        ⭐ EXCLUSIVO
+                    </div>
+                    <div class="relative z-10">
+                        <div class="text-center mb-6">
+                            <div class="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-purple-100 to-pink-200 rounded-full flex items-center justify-center">
+                                <svg class="w-10 h-10 text-purple-600" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm2.7-2h8.6l.9-5.4-2.1 1.4L12 8l-3.1 2L6.8 8.6L7.7 14z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-montserrat text-2xl font-bold text-gray-800 mb-2">Área VIP</h3>
+                            <div class="text-4xl font-bold text-purple-600 mb-2">R$ 50,00</div>
+                            <p class="text-gray-600">Experiência premium exclusiva</p>
+                        </div>
+
+                        <div class="space-y-3 mb-8">
+                            <div class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-purple-500" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l2.4 7.2h7.6l-6 4.8 2.4 7.2L12 17.6 5.6 21.2 8 14l-6-4.8h7.6L12 2z"/>
+                                </svg>
+                                <span class="text-gray-700">Área exclusiva</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-purple-500" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l2.4 7.2h7.6l-6 4.8 2.4 7.2L12 17.6 5.6 21.2 8 14l-6-4.8h7.6L12 2z"/>
+                                </svg>
+                                <span class="text-gray-700">Atendimento personalizado</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-purple-500" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l2.4 7.2h7.6l-6 4.8 2.4 7.2L12 17.6 5.6 21.2 8 14l-6-4.8h7.6L12 2z"/>
+                                </svg>
+                                <span class="text-gray-700">Acesso prioritário</span>
+                            </div>
+                        </div>
+
+                        <button onclick="openTicketModal('vip')" class="w-full bg-gradient-to-r from-purple-600 to-pink-600 py-4 px-6 text-white font-bold rounded-2xl text-lg font-montserrat hover:from-purple-700 hover:to-pink-700 transition-all duration-300 flex items-center justify-center gap-3">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5z"/>
+                                <circle cx="12" cy="12" r="2" fill="#FFF" opacity="0.9"/>
+                                <circle cx="8" cy="10" r="1" fill="#FFF" opacity="0.7"/>
+                                <circle cx="16" cy="10" r="1" fill="#FFF" opacity="0.7"/>
+                                <circle cx="10" cy="14" r="0.8" fill="#FFF" opacity="0.6"/>
+                                <circle cx="14" cy="14" r="0.8" fill="#FFF" opacity="0.6"/>
+                                <path d="M12 8l1 2h2l-1.5 1.5L14.5 14l-2.5-1.5L9.5 14l1-2.5L9 10h2l1-2z" fill="#FFD700" opacity="0.8"/>
+                            </svg>
+                            Reservar VIP
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Informações Importantes -->
+            <div class="bg-white rounded-3xl p-8 shadow-lg border border-gray-100 max-w-4xl mx-auto">
+                <h3 class="font-montserrat text-2xl font-bold text-gray-800 mb-6 text-center">📋 Informações Importantes</h3>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="font-bold text-gray-800 mb-4 flex items-center gap-2">
+                            <span class="text-blue-600">ℹ️</span>
+                            Sobre os Ingressos
+                        </h4>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-start gap-2">
+                                <span class="text-green-500 mt-1">•</span>
+                                <span>Ingresso válido para acesso ao restaurante</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-green-500 mt-1">•</span>
+                                <span>Consumação não inclusa no valor do ingresso</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-green-500 mt-1">•</span>
+                                <span>Válido para o dia selecionado na compra</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-green-500 mt-1">•</span>
+                                <span>Apresentar ingresso na entrada</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-gray-800 mb-4 flex items-center gap-2">
+                            <span class="text-amber-600">🎟️</span>
+                            Meia Entrada
+                        </h4>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-start gap-2">
+                                <span class="text-green-500 mt-1">•</span>
+                                <span>Estudantes com carteirinha válida</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-green-500 mt-1">•</span>
+                                <span>Idosos acima de 60 anos</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-green-500 mt-1">•</span>
+                                <span>Crianças de 6 a 12 anos</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-green-500 mt-1">•</span>
+                                <span>Documento obrigatório na entrada</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-8 p-4 bg-cyan-50 border border-cyan-200 rounded-xl">
+                    <p class="text-cyan-800 text-center">
+                        <strong>💡 Dica:</strong> Reserve com antecedência! Nosso ambiente tem capacidade limitada para garantir o conforto de todos os visitantes.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Event Reservation Section -->
+    <section id="reservation-section" class="py-20 bg-gradient-to-br from-cyan-50 to-teal-50 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute top-10 left-20 w-24 h-24 bg-cyan-400 rounded-full blur-2xl"></div>
+            <div class="absolute bottom-10 right-20 w-32 h-32 bg-teal-400 rounded-full blur-2xl"></div>
+        </div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="font-montserrat text-4xl md:text-5xl font-bold text-gray-800 mb-8 fade-in">
+                    Reserve o <span class="text-gradient">Ambiente</span> para seu Evento
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed fade-in-delay-1">
+                    Transforme momentos especiais em memórias inesquecíveis. Nosso espaço exclusivo está disponível 
+                    para aniversários, comemorações, eventos corporativos e celebrações únicas.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto items-center">
+                <!-- Event Features -->
+                <div class="space-y-8 fade-in-delay-2">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-cyan-100 to-cyan-200 rounded-full flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-cyan-600" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-montserrat text-xl font-bold text-gray-800 mb-2">Eventos Personalizados</h3>
+                            <p class="text-gray-600">Aniversários, comemorações, eventos corporativos e celebrações especiais</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-teal-100 to-teal-200 rounded-full flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-teal-600" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M8.1 13.34l2.83-2.83L3.91 3.5a4.008 4.008 0 000 5.66l4.19 4.18zm6.78-1.81c1.53.71 3.68.21 5.27-1.38 1.91-1.91 2.28-4.65.81-6.12-1.46-1.46-4.20-1.10-6.12.81-1.59 1.59-2.09 3.74-1.38 5.27L3.7 19.87l1.41 1.41L12 14.41l6.88 6.88 1.41-1.41-6.88-6.88 1.37-1.37z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-montserrat text-xl font-bold text-gray-800 mb-2">Cardápio Exclusivo</h3>
+                            <p class="text-gray-600">Menu personalizado com nossos pratos especiais e opções para todos os gostos</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-sky-100 to-sky-200 rounded-full flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-sky-600" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-montserrat text-xl font-bold text-gray-800 mb-2">Ambiente Completo</h3>
+                            <p class="text-gray-600">Som ambiente, decoração sofisticada e atendimento premium para seu evento</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-emerald-100 to-emerald-200 rounded-full flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-emerald-600" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-montserrat text-xl font-bold text-gray-800 mb-2">Cenário Perfeito</h3>
+                            <p class="text-gray-600">Ambiente ideal para fotos e vídeos, criando memórias que durarão para sempre</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100">
+                        <h4 class="font-montserrat text-lg font-bold text-gray-800 mb-4 text-center">📞 Contato Direto</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-center space-x-3">
+                                <span class="text-green-600">📱</span>
+                                <span class="text-gray-700 font-medium">(88) 9 8232-4804</span>
+                            </div>
+                            <div class="flex items-center justify-center space-x-3">
+                                <span class="text-blue-600">📧</span>
+                                <span class="text-gray-700 font-medium">carauba.eventos@gmail.com</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reservation CTA -->
+                <div class="bg-white rounded-3xl p-8 shadow-2xl border border-gray-100 card-hover fade-in-delay-3">
+                    <div class="text-center mb-8">
+                        <div class="w-20 h-20 mx-auto mb-6">
+                            <svg viewBox="0 0 200 200" class="w-full h-full">
+                                <defs>
+                                    <linearGradient id="partyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#FFA500;stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+                                <!-- Background -->
+                                <rect width="200" height="200" fill="#F0F8FF" rx="20"/>
+                                <!-- Confetti -->
+                                <rect x="30" y="20" width="8" height="8" fill="#FF6B6B" rx="2" transform="rotate(45 34 24)"/>
+                                <rect x="160" y="30" width="6" height="6" fill="#4ECDC4" rx="1" transform="rotate(30 163 33)"/>
+                                <rect x="50" y="40" width="4" height="4" fill="#45B7D1" rx="1"/>
+                                <rect x="140" y="50" width="6" height="6" fill="#96CEB4" rx="1" transform="rotate(60 143 53)"/>
+                                <!-- Balloon -->
+                                <ellipse cx="100" cy="80" rx="25" ry="35" fill="url(#partyGradient)"/>
+                                <rect x="98" y="115" width="4" height="30" fill="#8B4513"/>
+                                <!-- Party hat -->
+                                <polygon points="70,60 90,20 110,60" fill="#FF6B6B"/>
+                                <circle cx="90" cy="20" r="4" fill="#FFD700"/>
+                                <!-- Streamers -->
+                                <path d="M20 100 Q 40 90, 60 100 T 100 100" stroke="#4ECDC4" stroke-width="3" fill="none"/>
+                                <path d="M100 120 Q 120 110, 140 120 T 180 120" stroke="#FF6B6B" stroke-width="3" fill="none"/>
+                                <!-- Stars -->
+                                <polygon points="150,70 152,76 158,76 153,80 155,86 150,82 145,86 147,80 142,76 148,76" fill="#FFD700"/>
+                                <polygon points="40,140 42,146 48,146 43,150 45,156 40,152 35,156 37,150 32,146 38,146" fill="#FFD700"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-montserrat text-2xl font-bold text-gray-800 mb-4">Solicite um Orçamento</h3>
+                        <p class="text-gray-600 mb-6">
+                            Conte-nos sobre seu evento e receba uma proposta personalizada em até 24 horas
+                        </p>
+                    </div>
+
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center justify-between p-3 bg-cyan-50 rounded-xl">
+                            <span class="text-gray-700 font-medium">📅 Consulta de disponibilidade</span>
+                            <span class="text-cyan-600 font-bold">Grátis</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-teal-50 rounded-xl">
+                            <span class="text-gray-700 font-medium">💬 Atendimento personalizado</span>
+                            <span class="text-teal-600 font-bold">Incluso</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-sky-50 rounded-xl">
+                            <span class="text-gray-700 font-medium">📋 Orçamento detalhado</span>
+                            <span class="text-sky-600 font-bold">24h</span>
+                        </div>
+                    </div>
+
+                    <button onclick="openReservationModal()" class="w-full submit-btn py-4 px-6 text-white font-bold rounded-2xl text-lg font-montserrat">
+                        🎉 SOLICITAR ORÇAMENTO
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-r from-gray-900 to-gray-800 text-white py-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <h3 class="font-dancing text-4xl font-bold mb-6 text-gradient tracking-wide">Caraúba</h3>
+                <p class="text-gray-300 mb-8 text-lg font-light">Transformando momentos especiais em memórias inesquecíveis</p>
+                
+                <div class="border-t border-gray-700 pt-8">
+                    <p class="text-gray-400">
+                        © 2024 CARAÚBA. Todos os direitos reservados.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Event Reservation Modal -->
+    <div id="reservationModal" class="fixed inset-0 bg-black bg-opacity-60 hidden items-center justify-center z-50 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl p-8 max-w-2xl mx-4 modal-enter shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-gradient-to-br from-cyan-100 to-cyan-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="text-3xl">🎊</span>
+                </div>
+                <h3 class="font-montserrat text-2xl font-bold text-gray-800 mb-2">Solicitar Orçamento para Evento</h3>
+                <p class="text-gray-600 text-sm">Preencha os dados e conte-nos sobre seu evento especial</p>
+            </div>
+            
+            <form id="reservationForm" action="https://formsubmit.co/carauba.eventos@gmail.com" method="POST" class="space-y-4">
+                <!-- FormSubmit Configuration -->
+                <input type="hidden" name="_subject" value="Solicitação de Orçamento - Reserva de Evento">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_next" value="javascript:void(0)">
+                
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2 text-sm">Nome Completo *</label>
+                        <input type="text" name="nome" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all duration-300" placeholder="Seu nome completo">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2 text-sm">Email *</label>
+                        <input type="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all duration-300" placeholder="seu@email.com">
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2 text-sm">WhatsApp *</label>
+                        <input type="tel" name="whatsapp" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all duration-300" placeholder="(88) 9 9999-9999">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2 text-sm">Tipo de Evento *</label>
+                        <select name="tipo_evento" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all duration-300">
+                            <option value="">Selecione o tipo</option>
+                            <option value="Aniversário">🎂 Aniversário</option>
+                            <option value="Casamento">💒 Casamento</option>
+                            <option value="Formatura">🎓 Formatura</option>
+                            <option value="Evento Corporativo">🏢 Evento Corporativo</option>
+                            <option value="Confraternização">🎉 Confraternização</option>
+                            <option value="Reunião Familiar">👨‍👩‍👧‍👦 Reunião Familiar</option>
+                            <option value="Outro">✨ Outro</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2 text-sm">Data Preferencial *</label>
+                        <input type="date" name="data_evento" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all duration-300">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2 text-sm">Horário Preferencial *</label>
+                        <select name="horario_evento" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all duration-300">
+                            <option value="">Selecione o horário</option>
+                            <option value="Manhã (09:00 - 12:00)">🌅 Manhã (09:00 - 12:00)</option>
+                            <option value="Almoço (12:00 - 15:00)">🍽️ Almoço (12:00 - 15:00)</option>
+                            <option value="Tarde (15:00 - 18:00)">☀️ Tarde (15:00 - 18:00)</option>
+                            <option value="Noite (18:00 - 22:00)">🌙 Noite (18:00 - 22:00)</option>
+                            <option value="Evento Completo">🎊 Evento Completo (dia todo)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2 text-sm">Número de Convidados *</label>
+                        <select name="numero_convidados" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all duration-300">
+                            <option value="">Quantas pessoas?</option>
+                            <option value="10-20 pessoas">👥 10-20 pessoas</option>
+                            <option value="21-30 pessoas">👥 21-30 pessoas</option>
+                            <option value="31-50 pessoas">👥 31-50 pessoas</option>
+                            <option value="51-80 pessoas">👥 51-80 pessoas</option>
+                            <option value="81-100 pessoas">👥 81-100 pessoas</option>
+                            <option value="Mais de 100 pessoas">👥 Mais de 100 pessoas</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2 text-sm">Orçamento Estimado</label>
+                        <select name="orcamento_estimado" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all duration-300">
+                            <option value="">Faixa de investimento</option>
+                            <option value="Até R$ 2.000">💰 Até R$ 2.000</option>
+                            <option value="R$ 2.000 - R$ 5.000">💰 R$ 2.000 - R$ 5.000</option>
+                            <option value="R$ 5.000 - R$ 10.000">💰 R$ 5.000 - R$ 10.000</option>
+                            <option value="R$ 10.000 - R$ 20.000">💰 R$ 10.000 - R$ 20.000</option>
+                            <option value="Acima de R$ 20.000">💰 Acima de R$ 20.000</option>
+                            <option value="Prefiro não informar">🤐 Prefiro não informar</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2 text-sm">Conte-nos sobre seu evento *</label>
+                    <textarea name="detalhes_evento" required rows="6" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all duration-300 resize-none" placeholder="Descreva seu evento: ocasião especial, preferências de cardápio, decoração, música, necessidades especiais, ou qualquer detalhe importante que nos ajude a criar a proposta perfeita para você..."></textarea>
+                </div>
+                
+                <!-- Hidden fields for additional info -->
+                <input type="hidden" name="tipo_solicitacao" value="Reserva de Evento">
+                <input type="hidden" name="data_hora_solicitacao" id="dataHoraReservation">
+                
+                <div class="bg-cyan-50 border border-cyan-200 rounded-xl p-4 mt-4">
+                    <p class="text-cyan-800 text-xs text-center">
+                        ℹ️ Nossa equipe entrará em contato em até 24 horas com uma proposta personalizada
+                    </p>
+                </div>
+                
+                <div class="flex gap-3 mt-6">
+                    <button type="button" onclick="closeReservationModal()" class="flex-1 py-3 px-4 border border-gray-300 text-gray-700 font-medium rounded-xl hover:bg-gray-50 transition-all duration-300">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="flex-1 bg-gradient-to-r from-cyan-600 to-teal-600 py-3 px-4 text-white font-bold rounded-xl font-montserrat hover:from-cyan-700 hover:to-teal-700 transition-all duration-300">
+                        Solicitar Orçamento
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Image Lightbox Modal -->
+    <div id="imageLightbox" class="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+            <button class="lightbox-nav lightbox-prev" onclick="previousImage()">&#8249;</button>
+            <img id="lightboxImage" class="lightbox-image" src="" alt="">
+            <button class="lightbox-nav lightbox-next" onclick="nextImage()">&#8250;</button>
+            <div id="lightboxCaption" class="lightbox-caption"></div>
+        </div>
+    </div>
+
+    <!-- Ticket Purchase Modal -->
+    <div id="ticketModal" class="fixed inset-0 bg-black bg-opacity-60 hidden items-center justify-center z-50 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl p-8 max-w-2xl mx-4 modal-enter shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="text-center mb-6">
+                <div id="ticketIcon" class="w-16 h-16 bg-gradient-to-br from-orange-100 to-orange-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="text-3xl">🎫</span>
+                </div>
+                <h3 id="ticketTitle" class="font-montserrat text-2xl font-bold text-gray-800 mb-2">Comprar Ingresso</h3>
+                <p class="text-gray-600 text-sm">Preencha os dados para finalizar sua compra</p>
+            </div>
+            
+            <form id="ticketForm" action="https://formsubmit.co/carauba.eventos@gmail.com" method="POST" class="space-y-4">
+                <!-- FormSubmit Configuration -->
+                <input type="hidden" name="_subject" value="Compra de Ingresso - Caraúba Beach">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_next" value="javascript:void(0)">
+                <input type="hidden" id="ticketType" name="tipo_ingresso" value="">
+                <input type="hidden" id="ticketPrice" name="valor_ingresso" value="">
+                
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2 text-sm">Nome Completo *</label>
+                        <input type="text" name="nome_completo" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all duration-300" placeholder="Seu nome completo">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2 text-sm">Email *</label>
+                        <input type="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all duration-300" placeholder="seu@email.com">
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2 text-sm">WhatsApp *</label>
+                        <input type="tel" name="whatsapp" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all duration-300" placeholder="(88) 9 9999-9999">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2 text-sm">CPF *</label>
+                        <input type="text" name="cpf" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all duration-300" placeholder="000.000.000-00">
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2 text-sm">Data da Visita *</label>
+                        <input type="date" name="data_visita" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all duration-300">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2 text-sm">Quantidade de Ingressos *</label>
+                        <select name="quantidade" id="ticketQuantity" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all duration-300" onchange="updateTotal()">
+                            <option value="">Selecione</option>
+                            <option value="1">1 ingresso</option>
+                            <option value="2">2 ingressos</option>
+                            <option value="3">3 ingressos</option>
+                            <option value="4">4 ingressos</option>
+                            <option value="5">5 ingressos</option>
+                            <option value="6">6 ingressos</option>
+                            <option value="7">7 ingressos</option>
+                            <option value="8">8 ingressos</option>
+                            <option value="9">9 ingressos</option>
+                            <option value="10">10 ingressos</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Documento para meia entrada -->
+                <div id="documentSection" class="hidden">
+                    <label class="block text-gray-700 font-medium mb-2 text-sm">Documento para Meia Entrada *</label>
+                    <select name="documento_meia" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all duration-300">
+                        <option value="">Selecione o documento</option>
+                        <option value="Carteirinha de Estudante">📚 Carteirinha de Estudante</option>
+                        <option value="RG - Idoso">👴 RG - Idoso (60+ anos)</option>
+                        <option value="RG - Criança">👶 RG - Criança (6-12 anos)</option>
+                    </select>
+                </div>
+
+                <!-- Total -->
+                <div id="totalSection" class="bg-gray-50 rounded-xl p-4 hidden">
+                    <div class="flex justify-between items-center">
+                        <span class="font-medium text-gray-700">Total a pagar:</span>
+                        <span id="totalAmount" class="text-2xl font-bold text-orange-600">R$ 0,00</span>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2 text-sm">Observações</label>
+                    <textarea name="observacoes" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all duration-300 resize-none" placeholder="Alguma observação especial? (opcional)"></textarea>
+                </div>
+                
+                <!-- Hidden fields for additional info -->
+                <input type="hidden" name="tipo_solicitacao" value="Compra de Ingresso">
+                <input type="hidden" name="data_hora_solicitacao" id="dataHoraTicket">
+                <input type="hidden" name="valor_total" id="valorTotal">
+                
+                <div class="bg-orange-50 border border-orange-200 rounded-xl p-4 mt-4">
+                    <p class="text-orange-800 text-xs text-center">
+                        ℹ️ Após o envio, você receberá as instruções de pagamento por email e WhatsApp
+                    </p>
+                </div>
+                
+                <div class="flex gap-3 mt-6">
+                    <button type="button" onclick="closeTicketModal()" class="flex-1 py-3 px-4 border border-gray-300 text-gray-700 font-medium rounded-xl hover:bg-gray-50 transition-all duration-300">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="flex-1 bg-gradient-to-r from-orange-600 to-amber-600 py-3 px-4 text-white font-bold rounded-xl font-montserrat hover:from-orange-700 hover:to-amber-700 transition-all duration-300">
+                        Finalizar Compra
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Ticket Success Modal -->
+    <div id="ticketSuccessModal" class="fixed inset-0 bg-black bg-opacity-60 hidden items-center justify-center z-50 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl p-12 max-w-lg mx-4 text-center modal-enter shadow-2xl">
+            <div class="w-24 h-24 bg-gradient-to-br from-orange-100 to-orange-200 rounded-full flex items-center justify-center mx-auto mb-8 floating">
+                <span class="text-5xl">🎫</span>
+            </div>
+            <h3 class="font-montserrat text-3xl font-bold text-gray-800 mb-6">Compra Solicitada!</h3>
+            <p class="text-gray-600 mb-8 text-lg leading-relaxed">
+                🎉 <strong>Perfeito!</strong> Recebemos sua solicitação de compra de ingresso. 
+                Você receberá as <span class="text-orange-600 font-bold">instruções de pagamento</span> 
+                em até <span class="text-orange-600 font-bold">30 minutos</span> no seu email e WhatsApp.
+            </p>
+            <button onclick="closeTicketSuccessModal()" class="bg-gradient-to-r from-orange-600 to-amber-600 px-8 py-4 text-white font-bold rounded-2xl text-lg font-montserrat hover:from-orange-700 hover:to-amber-700 transition-all duration-300">
+                ✨ Entendi!
+            </button>
+        </div>
+    </div>
+
+    <!-- Store Modal -->
+    <div id="storeModal" class="fixed inset-0 bg-black bg-opacity-60 hidden items-center justify-center z-50 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl p-8 max-w-6xl mx-4 modal-enter shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="text-center mb-6">
+                <div id="storeIcon" class="w-16 h-16 bg-gradient-to-br from-pink-100 to-rose-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="text-3xl">🛍️</span>
+                </div>
+                <h3 id="storeTitle" class="font-montserrat text-2xl font-bold text-gray-800 mb-2">Produtos da Lojinha</h3>
+                <p class="text-gray-600 text-sm">Adicione produtos ao carrinho e finalize sua compra</p>
+            </div>
+            
+            <!-- Carrinho de Compras -->
+            <div id="cartSection" class="bg-gradient-to-r from-pink-50 to-rose-50 rounded-2xl p-6 mb-6 hidden">
+                <div class="flex items-center justify-between mb-4">
+                    <h4 class="font-bold text-gray-800 flex items-center gap-2">
+                        <span class="text-pink-600">🛒</span>
+                        Seu Carrinho (<span id="cartCount">0</span> itens)
+                    </h4>
+                    <button onclick="clearCart()" class="text-red-600 hover:text-red-800 text-sm font-medium">
+                        🗑️ Limpar Carrinho
+                    </button>
+                </div>
+                <div id="cartItems" class="space-y-3 mb-4">
+                    <!-- Itens do carrinho serão adicionados aqui -->
+                </div>
+                <div class="border-t border-pink-200 pt-4">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="font-bold text-gray-800">Total:</span>
+                        <span id="cartTotal" class="text-2xl font-bold text-pink-600">R$ 0,00</span>
+                    </div>
+                    <button onclick="openCartModal()" class="w-full bg-gradient-to-r from-pink-600 to-rose-600 text-white font-bold py-3 px-6 rounded-xl font-montserrat hover:from-pink-700 hover:to-rose-700 transition-all duration-300">
+                        🛒 Finalizar Compra
+                    </button>
+                </div>
+            </div>
+            
+            <div id="storeContent" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <!-- Conteúdo será preenchido dinamicamente -->
+            </div>
+            
+            <div class="text-center">
+                <button onclick="closeStoreModal()" class="bg-gray-300 hover:bg-gray-400 py-3 px-8 text-gray-700 font-bold rounded-xl transition-all duration-300">
+                    Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Checkout Modal -->
+    <div id="cartModal" class="fixed inset-0 bg-black bg-opacity-60 hidden items-center justify-center z-50 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl p-8 max-w-2xl mx-4 modal-enter shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-gradient-to-br from-pink-100 to-rose-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="text-3xl">🛒</span>
+                </div>
+                <h3 class="font-montserrat text-2xl font-bold text-gray-800 mb-2">Finalizar Compra</h3>
+                <p class="text-gray-600 text-sm">Preencha seus dados para concluir o pedido</p>
+            </div>
+            
+            <form id="cartForm" action="https://formsubmit.co/carauba.eventos@gmail.com" method="POST" class="space-y-4">
+                <!-- FormSubmit Configuration -->
+                <input type="hidden" name="_subject" value="Pedido da Lojinha - Caraúba Beach">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_next" value="javascript:void(0)">
+                
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2 text-sm">Nome Completo *</label>
+                        <input type="text" name="nome_completo" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-pink-500 focus:border-transparent transition-all duration-300" placeholder="Seu nome completo">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2 text-sm">Email *</label>
+                        <input type="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-pink-500 focus:border-transparent transition-all duration-300" placeholder="seu@email.com">
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2 text-sm">WhatsApp *</label>
+                        <input type="tel" name="whatsapp" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-pink-500 focus:border-transparent transition-all duration-300" placeholder="(88) 9 9999-9999">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2 text-sm">CPF</label>
+                        <input type="text" name="cpf" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-pink-500 focus:border-transparent transition-all duration-300" placeholder="000.000.000-00">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2 text-sm">Forma de Entrega *</label>
+                    <select name="forma_entrega" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-pink-500 focus:border-transparent transition-all duration-300" onchange="toggleAddressSection()">
+                        <option value="">Selecione a forma de entrega</option>
+                        <option value="Retirar no Restaurante">🏪 Retirar no Restaurante (Grátis)</option>
+                        <option value="Entrega em Casa">🚚 Entrega em Casa (Taxa a combinar)</option>
+                    </select>
+                </div>
+
+                <!-- Seção de Endereço (aparece apenas para entrega) -->
+                <div id="addressSection" class="hidden space-y-4">
+                    <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+                        <h4 class="font-bold text-blue-800 mb-2">📍 Endereço para Entrega</h4>
+                        <p class="text-blue-700 text-sm">Preencha o endereço completo para calcularmos a taxa de entrega</p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2 text-sm">CEP</label>
+                            <input type="text" name="cep" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-pink-500 focus:border-transparent transition-all duration-300" placeholder="00000-000">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2 text-sm">Cidade</label>
+                            <input type="text" name="cidade" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-pink-500 focus:border-transparent transition-all duration-300" placeholder="Sua cidade">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2 text-sm">Endereço Completo</label>
+                        <textarea name="endereco_completo" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-pink-500 focus:border-transparent transition-all duration-300 resize-none" placeholder="Rua, número, bairro, complemento..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Resumo do Pedido -->
+                <div class="bg-pink-50 border border-pink-200 rounded-xl p-6">
+                    <h4 class="font-bold text-gray-800 mb-4 text-center">📋 Resumo do Pedido</h4>
+                    <div id="orderSummary" class="space-y-2 mb-4">
+                        <!-- Itens do pedido serão inseridos aqui -->
+                    </div>
+                    <div class="border-t border-pink-200 pt-4">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-gray-800">Total:</span>
+                            <span id="orderTotal" class="text-2xl font-bold text-pink-600">R$ 0,00</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2 text-sm">Observações</label>
+                    <textarea name="observacoes" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-pink-500 focus:border-transparent transition-all duration-300 resize-none" placeholder="Alguma observação especial sobre seu pedido? (opcional)"></textarea>
+                </div>
+                
+                <!-- Hidden fields for additional info -->
+                <input type="hidden" name="tipo_solicitacao" value="Pedido da Lojinha">
+                <input type="hidden" name="data_hora_solicitacao" id="dataHoraCart">
+                <input type="hidden" name="itens_pedido" id="itensPedido">
+                <input type="hidden" name="valor_total_pedido" id="valorTotalPedido">
+                <input type="hidden" name="quantidade_total_itens" id="quantidadeTotalItens">
+                
+                <div class="bg-pink-50 border border-pink-200 rounded-xl p-4 mt-4">
+                    <p class="text-pink-800 text-xs text-center">
+                        ℹ️ Após o envio, entraremos em contato para confirmar o pedido e informar sobre pagamento e entrega
+                    </p>
+                </div>
+                
+                <div class="flex gap-3 mt-6">
+                    <button type="button" onclick="closeCartModal()" class="flex-1 py-3 px-4 border border-gray-300 text-gray-700 font-medium rounded-xl hover:bg-gray-50 transition-all duration-300">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="flex-1 bg-gradient-to-r from-pink-600 to-rose-600 py-3 px-4 text-white font-bold rounded-xl font-montserrat hover:from-pink-700 hover:to-rose-700 transition-all duration-300">
+                        🛒 Enviar Pedido
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Store Success Modal -->
+    <div id="storeSuccessModal" class="fixed inset-0 bg-black bg-opacity-60 hidden items-center justify-center z-50 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl p-12 max-w-lg mx-4 text-center modal-enter shadow-2xl">
+            <div class="w-24 h-24 bg-gradient-to-br from-pink-100 to-rose-200 rounded-full flex items-center justify-center mx-auto mb-8 floating">
+                <span class="text-5xl">🛍️</span>
+            </div>
+            <h3 class="font-montserrat text-3xl font-bold text-gray-800 mb-6">Pedido Enviado!</h3>
+            <p class="text-gray-600 mb-8 text-lg leading-relaxed">
+                🎉 <strong>Perfeito!</strong> Recebemos seu pedido da lojinha. 
+                Nossa equipe entrará em contato em até <span class="text-pink-600 font-bold">2 horas</span> 
+                para confirmar os produtos e informar sobre pagamento e entrega.
+            </p>
+            <button onclick="closeStoreSuccessModal()" class="bg-gradient-to-r from-pink-600 to-rose-600 px-8 py-4 text-white font-bold rounded-2xl text-lg font-montserrat hover:from-pink-700 hover:to-rose-700 transition-all duration-300">
+                ✨ Entendi!
+            </button>
+        </div>
+    </div>
+
+    <!-- Event Success Modal -->
+    <div id="eventSuccessModal" class="fixed inset-0 bg-black bg-opacity-60 hidden items-center justify-center z-50 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl p-12 max-w-lg mx-4 text-center modal-enter shadow-2xl">
+            <div class="w-24 h-24 bg-gradient-to-br from-cyan-100 to-cyan-200 rounded-full flex items-center justify-center mx-auto mb-8 floating">
+                <span class="text-5xl">🎊</span>
+            </div>
+            <h3 class="font-montserrat text-3xl font-bold text-gray-800 mb-6">Solicitação Enviada!</h3>
+            <p class="text-gray-600 mb-8 text-lg leading-relaxed">
+                🎉 <strong>Excelente!</strong> Recebemos sua solicitação de orçamento para o evento. 
+                Nossa equipe entrará em contato em até <span class="text-cyan-600 font-bold">24 horas</span> 
+                com uma proposta personalizada no seu email e WhatsApp.
+            </p>
+            <button onclick="closeEventSuccessModal()" class="bg-gradient-to-r from-cyan-600 to-teal-600 px-8 py-4 text-white font-bold rounded-2xl text-lg font-montserrat hover:from-cyan-700 hover:to-teal-700 transition-all duration-300">
+                ✨ Entendi!
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Gallery functionality
+        let currentImageIndex = 0;
+        let galleryImages = [];
+
+        // Initialize gallery when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Collect all gallery images
+            const images = document.querySelectorAll('.gallery-image[data-gallery="main"]');
+            galleryImages = Array.from(images).map(img => ({
+                src: img.src,
+                alt: img.alt
+            }));
+
+            // Add click event to each image
+            images.forEach((img, index) => {
+                img.addEventListener('click', function() {
+                    openLightbox(index);
+                });
+            });
+        });
+
+        function openLightbox(index) {
+            currentImageIndex = index;
+            const lightbox = document.getElementById('imageLightbox');
+            const lightboxImage = document.getElementById('lightboxImage');
+            const lightboxCaption = document.getElementById('lightboxCaption');
+            
+            lightboxImage.src = galleryImages[index].src;
+            lightboxImage.alt = galleryImages[index].alt;
+            lightboxCaption.textContent = galleryImages[index].alt;
+            
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('imageLightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function nextImage() {
+            currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+            updateLightboxImage();
+        }
+
+        function previousImage() {
+            currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+            updateLightboxImage();
+        }
+
+        function updateLightboxImage() {
+            const lightboxImage = document.getElementById('lightboxImage');
+            const lightboxCaption = document.getElementById('lightboxCaption');
+            
+            lightboxImage.src = galleryImages[currentImageIndex].src;
+            lightboxImage.alt = galleryImages[currentImageIndex].alt;
+            lightboxCaption.textContent = galleryImages[currentImageIndex].alt;
+        }
+
+        // Close lightbox when clicking outside the image
+        document.getElementById('imageLightbox').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLightbox();
+            }
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            const lightbox = document.getElementById('imageLightbox');
+            if (lightbox.classList.contains('active')) {
+                switch(e.key) {
+                    case 'Escape':
+                        closeLightbox();
+                        break;
+                    case 'ArrowLeft':
+                        previousImage();
+                        break;
+                    case 'ArrowRight':
+                        nextImage();
+                        break;
+                }
+            }
+        });
+
+        function scrollToReservation() {
+            document.getElementById('reservation-section').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+        
+        function openReservationModal() {
+            // Abre o modal de reserva de evento
+            const modal = document.getElementById('reservationModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        
+        function closeReservationModal() {
+            const modal = document.getElementById('reservationModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            
+            // Limpa o formulário
+            document.getElementById('reservationForm').reset();
+        }
+        
+        function closeEventSuccessModal() {
+            const modal = document.getElementById('eventSuccessModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        
+        // Manipula o envio do formulário de reserva de evento
+        document.getElementById('reservationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Define a data/hora atual
+            document.getElementById('dataHoraReservation').value = new Date().toLocaleString('pt-BR');
+            
+            // Cria um FormData com todos os dados do formulário
+            const formData = new FormData(this);
+            
+            // Envia os dados usando fetch para FormSubmit
+            fetch(this.action, {
+                method: 'POST',
+                body: formData
+            }).then(response => {
+                if (response.ok) {
+                    // Fecha o modal do formulário
+                    closeReservationModal();
+                    
+                    // Mostra o modal de sucesso do evento
+                    const eventSuccessModal = document.getElementById('eventSuccessModal');
+                    eventSuccessModal.classList.remove('hidden');
+                    eventSuccessModal.classList.add('flex');
+                    
+                    // Adiciona efeito de confete
+                    createConfetti();
+                    
+                    // Limpa o formulário
+                    this.reset();
+                } else {
+                    throw new Error('Erro no envio');
+                }
+            }).catch(error => {
+                console.error('Erro:', error);
+                alert('Erro ao enviar dados. Tente novamente.');
+            });
+        });
+        
+        function createConfetti() {
+            // Cria efeito de confete simples
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.style.position = 'fixed';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.top = '-10px';
+                    confetti.style.width = '10px';
+                    confetti.style.height = '10px';
+                    confetti.style.backgroundColor = ['#fbbf24', '#10b981', '#3b82f6', '#ef4444'][Math.floor(Math.random() * 4)];
+                    confetti.style.borderRadius = '50%';
+                    confetti.style.zIndex = '1000';
+                    confetti.style.pointerEvents = 'none';
+                    
+                    document.body.appendChild(confetti);
+                    
+                    let pos = -10;
+                    const fall = setInterval(() => {
+                        pos += 5;
+                        confetti.style.top = pos + 'px';
+                        
+                        if (pos > window.innerHeight) {
+                            clearInterval(fall);
+                            confetti.remove();
+                        }
+                    }, 50);
+                }, i * 100);
+            }
+        }
+        
+        // Funções para ingressos
+        function openTicketModal(type) {
+            const modal = document.getElementById('ticketModal');
+            const ticketIcon = document.getElementById('ticketIcon');
+            const ticketTitle = document.getElementById('ticketTitle');
+            const ticketType = document.getElementById('ticketType');
+            const ticketPrice = document.getElementById('ticketPrice');
+            const documentSection = document.getElementById('documentSection');
+            
+            if (type === 'inteira') {
+                ticketIcon.className = 'w-16 h-16 bg-gradient-to-br from-orange-100 to-orange-200 rounded-full flex items-center justify-center mx-auto mb-4';
+                ticketIcon.innerHTML = '<span class="text-3xl">🎫</span>';
+                ticketTitle.textContent = 'Comprar Ingresso Inteira - R$ 30,00';
+                ticketType.value = 'Inteira';
+                ticketPrice.value = '30.00';
+                documentSection.classList.add('hidden');
+                documentSection.querySelector('select').removeAttribute('required');
+            } else if (type === 'meia') {
+                ticketIcon.className = 'w-16 h-16 bg-gradient-to-br from-green-100 to-emerald-200 rounded-full flex items-center justify-center mx-auto mb-4';
+                ticketIcon.innerHTML = '<span class="text-3xl">🎟️</span>';
+                ticketTitle.textContent = 'Comprar Ingresso Meia - R$ 15,00';
+                ticketType.value = 'Meia';
+                ticketPrice.value = '15.00';
+                documentSection.classList.remove('hidden');
+                documentSection.querySelector('select').setAttribute('required', 'required');
+            } else if (type === 'vip') {
+                ticketIcon.className = 'w-16 h-16 bg-gradient-to-br from-purple-100 to-pink-200 rounded-full flex items-center justify-center mx-auto mb-4';
+                ticketIcon.innerHTML = '<span class="text-3xl">👑</span>';
+                ticketTitle.textContent = 'Reservar Área VIP - R$ 50,00';
+                ticketType.value = 'Área VIP';
+                ticketPrice.value = '50.00';
+                documentSection.classList.add('hidden');
+                documentSection.querySelector('select').removeAttribute('required');
+            }
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            // Define data mínima como hoje
+            const today = new Date().toISOString().split('T')[0];
+            document.querySelector('input[name="data_visita"]').setAttribute('min', today);
+        }
+        
+        function closeTicketModal() {
+            const modal = document.getElementById('ticketModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            
+            // Limpa o formulário
+            document.getElementById('ticketForm').reset();
+            
+            // Esconde seções opcionais
+            document.getElementById('totalSection').classList.add('hidden');
+            document.getElementById('documentSection').classList.add('hidden');
+        }
+        
+        function closeTicketSuccessModal() {
+            const modal = document.getElementById('ticketSuccessModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        
+        function updateTotal() {
+            const quantity = document.getElementById('ticketQuantity').value;
+            const pricePerTicket = parseFloat(document.getElementById('ticketPrice').value);
+            const totalSection = document.getElementById('totalSection');
+            const totalAmount = document.getElementById('totalAmount');
+            const valorTotal = document.getElementById('valorTotal');
+            
+            if (quantity && pricePerTicket) {
+                const total = quantity * pricePerTicket;
+                totalAmount.textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+                valorTotal.value = total.toFixed(2);
+                totalSection.classList.remove('hidden');
+            } else {
+                totalSection.classList.add('hidden');
+            }
+        }
+        
+        // Manipula o envio do formulário de ingresso
+        document.getElementById('ticketForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Define a data/hora atual
+            document.getElementById('dataHoraTicket').value = new Date().toLocaleString('pt-BR');
+            
+            // Cria um FormData com todos os dados do formulário
+            const formData = new FormData(this);
+            
+            // Envia os dados usando fetch para FormSubmit
+            fetch(this.action, {
+                method: 'POST',
+                body: formData
+            }).then(response => {
+                if (response.ok) {
+                    // Fecha o modal do formulário
+                    closeTicketModal();
+                    
+                    // Mostra o modal de sucesso do ingresso
+                    const ticketSuccessModal = document.getElementById('ticketSuccessModal');
+                    ticketSuccessModal.classList.remove('hidden');
+                    ticketSuccessModal.classList.add('flex');
+                    
+                    // Adiciona efeito de confete
+                    createConfetti();
+                    
+                    // Limpa o formulário
+                    this.reset();
+                } else {
+                    throw new Error('Erro no envio');
+                }
+            }).catch(error => {
+                console.error('Erro:', error);
+                alert('Erro ao enviar dados. Tente novamente.');
+            });
+        });
+
+        // Fecha modais ao clicar fora deles
+        document.getElementById('reservationModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeReservationModal();
+            }
+        });
+
+        document.getElementById('eventSuccessModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeEventSuccessModal();
+            }
+        });
+
+        document.getElementById('ticketModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeTicketModal();
+            }
+        });
+
+        document.getElementById('ticketSuccessModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeTicketSuccessModal();
+            }
+        });
+
+        // Sistema de carrinho de compras
+        let cart = [];
+        
+        // Funções da lojinha
+        function openStoreModal(category) {
+            const modal = document.getElementById('storeModal');
+            const storeIcon = document.getElementById('storeIcon');
+            const storeTitle = document.getElementById('storeTitle');
+            const storeContent = document.getElementById('storeContent');
+            
+            const storeData = {
+                roupas: {
+                    title: 'Roupas - Coleção Caraúba',
+                    icon: '👕',
+                    color: 'from-blue-100 to-cyan-200',
+                    products: [
+                        { id: 'roupas-1', name: 'Camiseta Caraúba Beach', price: 45.00, description: 'Algodão premium com logo exclusivo' },
+                        { id: 'roupas-2', name: 'Vestido Lagoa do Paraíso', price: 85.00, description: 'Tecido leve e confortável para o verão' },
+                        { id: 'roupas-3', name: 'Saída de Banho Tropical', price: 65.00, description: 'Perfeita para usar sobre o biquíni' },
+                        { id: 'roupas-4', name: 'Regata Masculina Beach', price: 40.00, description: 'Ideal para dias quentes na praia' },
+                        { id: 'roupas-5', name: 'Shorts Feminino Paradise', price: 55.00, description: 'Confortável e estiloso' },
+                        { id: 'roupas-6', name: 'Camisa Social Linho', price: 95.00, description: 'Elegante para jantares especiais' }
+                    ]
+                },
+                acessorios: {
+                    title: 'Acessórios - Estilo Praia',
+                    icon: '📿',
+                    color: 'from-amber-100 to-yellow-200',
+                    products: [
+                        { id: 'acessorios-1', name: 'Colar Artesanal Conchas', price: 35.00, description: 'Feito com conchas naturais da região' },
+                        { id: 'acessorios-2', name: 'Pulseira Macramê Azul', price: 25.00, description: 'Resistente à água do mar' },
+                        { id: 'acessorios-3', name: 'Chapéu de Palha Premium', price: 55.00, description: 'Proteção solar com estilo' },
+                        { id: 'acessorios-4', name: 'Óculos de Sol Espelhado', price: 75.00, description: 'Proteção UV400 garantida' },
+                        { id: 'acessorios-5', name: 'Bolsa de Praia Juta', price: 45.00, description: 'Espaçosa e sustentável' },
+                        { id: 'acessorios-6', name: 'Brincos Pérola do Mar', price: 30.00, description: 'Delicados e elegantes' }
+                    ]
+                },
+                protecao: {
+                    title: 'Proteção Solar - Cuidados Essenciais',
+                    icon: '🧴',
+                    color: 'from-orange-100 to-red-200',
+                    products: [
+                        { id: 'protecao-1', name: 'Protetor Solar FPS 60', price: 45.00, description: 'Resistente à água por 4 horas' },
+                        { id: 'protecao-2', name: 'Óleo Bronzeador Natural', price: 35.00, description: 'Com extratos naturais hidratantes' },
+                        { id: 'protecao-3', name: 'Pós-Sol Hidratante Aloe', price: 40.00, description: 'Alívio imediato após exposição solar' },
+                        { id: 'protecao-4', name: 'Protetor Labial FPS 30', price: 18.00, description: 'Proteção específica para os lábios' },
+                        { id: 'protecao-5', name: 'Spray Refrescante Mentol', price: 28.00, description: 'Sensação de frescor instantâneo' },
+                        { id: 'protecao-6', name: 'Kit Proteção Completa', price: 120.00, description: 'Todos os produtos com desconto especial' }
+                    ]
+                },
+                souvenirs: {
+                    title: 'Souvenirs - Lembranças Especiais',
+                    icon: '🎁',
+                    color: 'from-purple-100 to-pink-200',
+                    products: [
+                        { id: 'souvenirs-1', name: 'Caneca Caraúba Beach', price: 30.00, description: 'Cerâmica de qualidade com logo exclusivo' },
+                        { id: 'souvenirs-2', name: 'Ímã de Geladeira 3D', price: 15.00, description: 'Réplica em miniatura do restaurante' },
+                        { id: 'souvenirs-3', name: 'Chaveiro Lagoa do Paraíso', price: 20.00, description: 'Metal resistente com design único' },
+                        { id: 'souvenirs-4', name: 'Quadro Decorativo 20x30', price: 65.00, description: 'Foto profissional da lagoa' },
+                        { id: 'souvenirs-5', name: 'Camiseta Infantil Caraúba', price: 35.00, description: 'Para os pequenos levarem a lembrança' },
+                        { id: 'souvenirs-6', name: 'Kit Lembrança Família', price: 85.00, description: 'Caneca + chaveiro + ímã com desconto' }
+                    ]
+                }
+            };
+            
+            const data = storeData[category];
+            storeIcon.className = `w-16 h-16 bg-gradient-to-br ${data.color} rounded-full flex items-center justify-center mx-auto mb-4`;
+            storeIcon.innerHTML = `<span class="text-3xl">${data.icon}</span>`;
+            storeTitle.textContent = data.title;
+            
+            storeContent.innerHTML = data.products.map(product => `
+                <div class="bg-gray-50 rounded-2xl p-6 border border-gray-200 hover:shadow-lg transition-all duration-300">
+                    <h4 class="font-bold text-gray-800 mb-2">${product.name}</h4>
+                    <p class="text-2xl font-bold text-${category === 'roupas' ? 'blue' : category === 'acessorios' ? 'amber' : category === 'protecao' ? 'orange' : 'purple'}-600 mb-3">R$ ${product.price.toFixed(2).replace('.', ',')}</p>
+                    <p class="text-gray-600 text-sm mb-4">${product.description}</p>
+                    
+                    <div class="flex items-center gap-3">
+                        <div class="flex items-center border border-gray-300 rounded-lg">
+                            <button onclick="changeQuantity('${product.id}', -1)" class="px-3 py-2 text-gray-600 hover:text-gray-800 hover:bg-gray-100 rounded-l-lg transition-all duration-200">-</button>
+                            <input type="number" id="qty-${product.id}" value="1" min="1" max="10" class="w-16 text-center border-0 focus:ring-0 py-2">
+                            <button onclick="changeQuantity('${product.id}', 1)" class="px-3 py-2 text-gray-600 hover:text-gray-800 hover:bg-gray-100 rounded-r-lg transition-all duration-200">+</button>
+                        </div>
+                        <button onclick="addToCart('${product.id}', '${product.name}', ${product.price})" class="flex-1 bg-gradient-to-r from-pink-600 to-rose-600 text-white font-bold py-2 px-4 rounded-lg text-sm hover:from-pink-700 hover:to-rose-700 transition-all duration-300">
+                            🛒 Adicionar
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            updateCartDisplay();
+        }
+        
+        function changeQuantity(productId, change) {
+            const qtyInput = document.getElementById(`qty-${productId}`);
+            let currentQty = parseInt(qtyInput.value);
+            let newQty = currentQty + change;
+            
+            if (newQty >= 1 && newQty <= 10) {
+                qtyInput.value = newQty;
+            }
+        }
+        
+        function addToCart(productId, productName, productPrice) {
+            const qtyInput = document.getElementById(`qty-${productId}`);
+            const quantity = parseInt(qtyInput.value);
+            
+            // Verifica se o produto já está no carrinho
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cart.push({
+                    id: productId,
+                    name: productName,
+                    price: productPrice,
+                    quantity: quantity
+                });
+            }
+            
+            // Reset quantity input
+            qtyInput.value = 1;
+            
+            updateCartDisplay();
+            
+            // Feedback visual
+            const button = event.target;
+            const originalText = button.innerHTML;
+            button.innerHTML = '✅ Adicionado!';
+            button.classList.add('bg-green-600');
+            
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.classList.remove('bg-green-600');
+            }, 1500);
+        }
+        
+        function updateCartDisplay() {
+            const cartSection = document.getElementById('cartSection');
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            if (cart.length === 0) {
+                cartSection.classList.add('hidden');
+                return;
+            }
+            
+            cartSection.classList.remove('hidden');
+            
+            // Atualiza contador
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            // Atualiza itens do carrinho
+            cartItems.innerHTML = cart.map(item => `
+                <div class="flex items-center justify-between bg-white rounded-xl p-3 border border-pink-200">
+                    <div class="flex-1">
+                        <h5 class="font-medium text-gray-800 text-sm">${item.name}</h5>
+                        <p class="text-pink-600 font-bold text-sm">R$ ${item.price.toFixed(2).replace('.', ',')} x ${item.quantity}</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="updateCartItemQuantity('${item.id}', ${item.quantity - 1})" class="w-6 h-6 bg-gray-200 hover:bg-gray-300 rounded-full flex items-center justify-center text-xs transition-all duration-200">-</button>
+                        <span class="text-sm font-medium w-6 text-center">${item.quantity}</span>
+                        <button onclick="updateCartItemQuantity('${item.id}', ${item.quantity + 1})" class="w-6 h-6 bg-gray-200 hover:bg-gray-300 rounded-full flex items-center justify-center text-xs transition-all duration-200">+</button>
+                        <button onclick="removeFromCart('${item.id}')" class="w-6 h-6 bg-red-100 hover:bg-red-200 text-red-600 rounded-full flex items-center justify-center text-xs transition-all duration-200">×</button>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Atualiza total
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotal.textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+        }
+        
+        function updateCartItemQuantity(productId, newQuantity) {
+            if (newQuantity <= 0) {
+                removeFromCart(productId);
+                return;
+            }
+            
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity = newQuantity;
+                updateCartDisplay();
+            }
+        }
+        
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartDisplay();
+        }
+        
+        function clearCart() {
+            cart = [];
+            updateCartDisplay();
+        }
+        
+        function openCartModal() {
+            if (cart.length === 0) {
+                alert('Seu carrinho está vazio! Adicione alguns produtos primeiro.');
+                return;
+            }
+            
+            const modal = document.getElementById('cartModal');
+            const orderSummary = document.getElementById('orderSummary');
+            const orderTotal = document.getElementById('orderTotal');
+            
+            // Atualiza resumo do pedido
+            orderSummary.innerHTML = cart.map(item => `
+                <div class="flex justify-between items-center">
+                    <span class="text-gray-700">${item.name} (x${item.quantity})</span>
+                    <span class="font-medium text-gray-800">R$ ${(item.price * item.quantity).toFixed(2).replace('.', ',')}</span>
+                </div>
+            `).join('');
+            
+            // Atualiza total
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            orderTotal.textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        
+        function closeCartModal() {
+            const modal = document.getElementById('cartModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            
+            // Limpa o formulário
+            document.getElementById('cartForm').reset();
+            document.getElementById('addressSection').classList.add('hidden');
+        }
+        
+        function closeStoreSuccessModal() {
+            const modal = document.getElementById('storeSuccessModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        
+        function toggleAddressSection() {
+            const select = event.target;
+            const addressSection = document.getElementById('addressSection');
+            
+            if (select.value === 'Entrega em Casa') {
+                addressSection.classList.remove('hidden');
+                // Torna os campos de endereço obrigatórios
+                addressSection.querySelectorAll('input, textarea').forEach(field => {
+                    if (field.name === 'cep' || field.name === 'cidade' || field.name === 'endereco_completo') {
+                        field.setAttribute('required', 'required');
+                    }
+                });
+            } else {
+                addressSection.classList.add('hidden');
+                // Remove obrigatoriedade dos campos de endereço
+                addressSection.querySelectorAll('input, textarea').forEach(field => {
+                    field.removeAttribute('required');
+                });
+            }
+        }
+        
+        // Manipula o envio do formulário do carrinho
+        document.getElementById('cartForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (cart.length === 0) {
+                alert('Seu carrinho está vazio!');
+                return;
+            }
+            
+            // Define a data/hora atual
+            document.getElementById('dataHoraCart').value = new Date().toLocaleString('pt-BR');
+            
+            // Prepara dados do carrinho para envio
+            const cartData = cart.map(item => `${item.name} - Quantidade: ${item.quantity} - Preço unitário: R$ ${item.price.toFixed(2).replace('.', ',')} - Subtotal: R$ ${(item.price * item.quantity).toFixed(2).replace('.', ',')}`).join('\n');
+            const totalValue = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            document.getElementById('itensPedido').value = cartData;
+            document.getElementById('valorTotalPedido').value = totalValue.toFixed(2);
+            document.getElementById('quantidadeTotalItens').value = totalItems;
+            
+            // Cria um FormData com todos os dados do formulário
+            const formData = new FormData(this);
+            
+            // Envia os dados usando fetch para FormSubmit
+            fetch(this.action, {
+                method: 'POST',
+                body: formData
+            }).then(response => {
+                if (response.ok) {
+                    // Fecha o modal do formulário
+                    closeCartModal();
+                    
+                    // Mostra o modal de sucesso
+                    const storeSuccessModal = document.getElementById('storeSuccessModal');
+                    storeSuccessModal.classList.remove('hidden');
+                    storeSuccessModal.classList.add('flex');
+                    
+                    // Adiciona efeito de confete
+                    createConfetti();
+                    
+                    // Limpa o carrinho e formulário
+                    clearCart();
+                    this.reset();
+                } else {
+                    throw new Error('Erro no envio');
+                }
+            }).catch(error => {
+                console.error('Erro:', error);
+                alert('Erro ao enviar pedido. Tente novamente.');
+            });
+        });
+        
+        function closeStoreModal() {
+            const modal = document.getElementById('storeModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Fecha modais da lojinha ao clicar fora
+        document.getElementById('storeModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeStoreModal();
+            }
+        });
+
+        document.getElementById('cartModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeCartModal();
+            }
+        });
+
+        document.getElementById('storeSuccessModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeStoreSuccessModal();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9842cc28610bef86',t:'MTc1ODcyMjMxNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
